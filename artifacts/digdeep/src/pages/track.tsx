@@ -152,23 +152,54 @@ function LineAnalysisDrawer({
   onOpenChange: (open: boolean) => void;
 }) {
   const { language } = usePreferences();
-  const { mutate: analyzeLyrics, isPending, data: analysis, reset } = useAnalyzeLyrics();
+  const [text, setText] = useState("");
+  const [status, setStatus] = useState<"idle" | "streaming" | "done" | "error">("idle");
 
   useEffect(() => {
-    if (open && activeLine) {
-      reset();
-      analyzeLyrics({
-        data: {
-          title: trackTitle,
-          artist: trackArtist,
-          line: activeLine,
-          lyrics: fullLyrics || undefined,
-          language,
-        },
-      });
-    }
+    if (!open || !activeLine) return;
+    const controller = new AbortController();
+    setText("");
+    setStatus("streaming");
+
+    (async () => {
+      try {
+        const res = await fetch("/api/lyrics-analysis/stream", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            title: trackTitle,
+            artist: trackArtist,
+            line: activeLine,
+            lyrics: fullLyrics || undefined,
+            language,
+          }),
+          signal: controller.signal,
+        });
+        if (!res.ok || !res.body) throw new Error(`stream failed: ${res.status}`);
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let received = false;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          const chunk = decoder.decode(value, { stream: true });
+          if (chunk) {
+            received = true;
+            setText((prev) => prev + chunk);
+          }
+        }
+        setStatus(received ? "done" : "error");
+      } catch (err) {
+        if ((err as { name?: string }).name !== "AbortError") setStatus("error");
+      }
+    })();
+
+    return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, activeLine]);
+
+  const paragraphs = text.split(/\n{2,}/).filter((p) => p.trim().length > 0);
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -183,63 +214,31 @@ function LineAnalysisDrawer({
         </SheetHeader>
 
         <ScrollArea className="flex-1 -mx-6 px-6 mt-4">
-          {isPending && (
+          {status === "streaming" && text.length === 0 && (
             <div className="flex flex-col items-center justify-center py-16 text-center" data-testid="loading-line-analysis">
               <Loader2 className="w-8 h-8 animate-spin text-primary mb-4" />
               <p className="font-mono text-sm animate-pulse text-muted-foreground">Reading between the lines...</p>
             </div>
           )}
 
-          {!isPending && analysis && (
-            <div className="space-y-6 pb-8 animate-in fade-in duration-500">
-              <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Meaning</h4>
-                <p className="text-sm leading-relaxed text-foreground/90" data-testid="text-line-summary">{analysis.summary}</p>
-              </div>
-
-              {analysis.interpretation && (
-                <div>
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Interpretation</h4>
-                  <p className="text-sm leading-relaxed text-foreground/80" data-testid="text-line-interpretation">{analysis.interpretation}</p>
-                </div>
-              )}
-
-              {analysis.mood && (
-                <div>
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Mood</h4>
-                  <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-mono rounded-full" data-testid="text-line-mood">{analysis.mood}</span>
-                </div>
-              )}
-
-              {analysis.themes && analysis.themes.length > 0 && (
-                <div>
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Themes</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {analysis.themes.map((theme, i) => (
-                      <span key={i} className="px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono rounded-full" data-testid={`badge-line-theme-${i}`}>{theme}</span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {analysis.literaryDevices && analysis.literaryDevices.length > 0 && (
-                <div>
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3">Literary Devices</h4>
-                  <div className="space-y-4">
-                    {analysis.literaryDevices.map((device, i) => (
-                      <div key={i} className="text-sm" data-testid={`item-line-device-${i}`}>
-                        <p className="font-semibold text-primary">{device.device}</p>
-                        {device.example && <p className="italic text-muted-foreground my-1">"{device.example}"</p>}
-                        {device.explanation && <p className="text-foreground/80 leading-relaxed">{device.explanation}</p>}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+          {text.length > 0 && (
+            <div className="space-y-4 pb-8" data-testid="section-line-analysis">
+              {paragraphs.map((para, i) => (
+                <p
+                  key={i}
+                  className="text-sm leading-relaxed text-foreground/90"
+                  data-testid={`text-line-interpretation-${i}`}
+                >
+                  {para}
+                  {status === "streaming" && i === paragraphs.length - 1 && (
+                    <span className="inline-block w-1.5 h-4 ml-0.5 -mb-0.5 bg-primary/70 animate-pulse" aria-hidden="true" />
+                  )}
+                </p>
+              ))}
             </div>
           )}
 
-          {!isPending && !analysis && (
+          {status === "error" && text.length === 0 && (
             <p className="text-sm text-muted-foreground py-16 text-center" data-testid="text-line-analysis-failed">
               Couldn't analyze this line. Try another.
             </p>

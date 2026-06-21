@@ -10,6 +10,7 @@ import { cached } from "../lib/cache";
 import {
   generateDeepDive,
   analyzeLyrics,
+  streamLyricInterpretation,
   isGeminiConfigured,
 } from "../lib/gemini";
 
@@ -84,10 +85,75 @@ router.post("/lyrics-analysis", async (req, res): Promise<void> => {
     const result = await cached(key, 2592000, () =>
       analyzeLyrics({ title, artist, lyrics, line, language }),
     );
+    void forwardToN8n(
+      {
+        type: "lyrics-analysis",
+        mode: line ? "line" : "full",
+        title,
+        artist,
+        line,
+        language,
+        result,
+      },
+      req.log,
+    );
     res.json(AnalyzeLyricsResponse.parse(result));
   } catch (err) {
     req.log.error({ err }, "lyrics-analysis generation failed");
     res.status(502).json({ error: "Failed to analyze lyrics" });
+  }
+});
+
+router.post("/lyrics-analysis/stream", async (req, res): Promise<void> => {
+  const parsed = AnalyzeLyricsBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.message });
+    return;
+  }
+  if (!isGeminiConfigured()) {
+    res.status(503).json({ error: "Lyric analysis is not configured" });
+    return;
+  }
+  const { title, artist, lyrics, line, language } = parsed.data;
+
+  res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
+  res.setHeader("X-Accel-Buffering", "no");
+  res.flushHeaders();
+
+  let assembled = "";
+  try {
+    for await (const chunk of streamLyricInterpretation({
+      title,
+      artist,
+      lyrics,
+      line,
+      language,
+    })) {
+      assembled += chunk;
+      res.write(chunk);
+    }
+    res.end();
+    void forwardToN8n(
+      {
+        type: "lyrics-analysis",
+        mode: line ? "line" : "full",
+        streamed: true,
+        title,
+        artist,
+        line,
+        language,
+        result: assembled,
+      },
+      req.log,
+    );
+  } catch (err) {
+    req.log.error({ err }, "lyrics-analysis stream failed");
+    if (!res.headersSent) {
+      res.status(502).json({ error: "Failed to analyze lyric" });
+    } else {
+      res.end();
+    }
   }
 });
 

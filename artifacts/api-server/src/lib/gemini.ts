@@ -197,6 +197,43 @@ export async function analyzeLyrics(
   return generateJson(prompt, lyricsAnalysisSchema);
 }
 
+export async function* streamLyricInterpretation(
+  req: LyricsAnalysisRequest,
+): AsyncGenerator<string> {
+  const ai = getGeminiClient();
+  const langInstr = languageInstruction(req.language);
+  const line = (req.line ?? "").trim();
+  const context = req.lyrics
+    ? `For context, here are the surrounding lyrics:\n"""\n${req.lyrics.slice(0, 6000)}\n"""`
+    : `Rely on your knowledge of the song for context.`;
+
+  const prompt = line
+    ? `In the song "${req.title}" by ${req.artist}, give a vivid, flowing interpretation ` +
+      `of this specific lyric line:\n\n"${line}"\n\n${context}\n\n` +
+      `First say plainly what the line means, then unpack the deeper meaning, subtext, ` +
+      `imagery, and how it fits the song's narrative and emotional arc. ` +
+      `Write 2-4 short paragraphs of engaging prose. ` +
+      `Do not use headings, bullet points, lists, or JSON.` +
+      langInstr
+    : `Give a vivid, flowing interpretation of the lyrics of "${req.title}" by ${req.artist}.\n\n` +
+      `${context}\n\n` +
+      `Cover what the song is about, its central themes, mood, and subtext, and what makes ` +
+      `the writing memorable. Write 3-5 short paragraphs of engaging prose. ` +
+      `Do not use headings, bullet points, lists, or JSON.` +
+      langInstr;
+
+  const stream = await ai.models.generateContentStream({
+    model: MODEL,
+    contents: prompt,
+    config: { systemInstruction: HISTORIAN_PERSONA, temperature: 0.8 },
+  });
+
+  for await (const chunk of stream) {
+    const text = chunk.text;
+    if (text) yield text;
+  }
+}
+
 const historySchema = {
   type: Type.ARRAY,
   items: {
