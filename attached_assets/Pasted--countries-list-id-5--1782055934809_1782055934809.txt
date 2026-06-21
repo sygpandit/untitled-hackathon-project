@@ -1,0 +1,2515 @@
+{
+                "countries_list": [
+                {
+                    "id": "5",
+                    "iso_code": "AD",
+                    "name": "Andorra",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "220",
+                    "iso_code": "AE",
+                    "name": "United Arab Emirates",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "1",
+                    "iso_code": "AF",
+                    "name": "Afghanistan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "9",
+                    "iso_code": "AG",
+                    "name": "Antigua and Barbuda",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "7",
+                    "iso_code": "AI",
+                    "name": "Anguilla",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "2",
+                    "iso_code": "AL",
+                    "name": "Albania",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "11",
+                    "iso_code": "AM",
+                    "name": "Armenia",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "151",
+                    "iso_code": "AN",
+                    "name": "Netherlands Antilles",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "6",
+                    "iso_code": "AO",
+                    "name": "Angola",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "8",
+                    "iso_code": "AQ",
+                    "name": "Antarctica",
+                    "actual": "1",
+                    "continent_id": "2",
+                    "continent_code": "AN",
+                    "continent_description": "Antarctica",
+                    "priority": null
+                },
+                {
+                    "id": "10",
+                    "iso_code": "AR",
+                    "name": "Argentina",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": "800"
+                },
+                {
+                    "id": "4",
+                    "iso_code": "AS",
+                    "name": "American Samoa",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "14",
+                    "iso_code": "AT",
+                    "name": "Austria",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "13",
+                    "iso_code": "AU",
+                    "name": "Australia",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": "620"
+                },
+                {
+                    "id": "12",
+                    "iso_code": "AW",
+                    "name": "Aruba",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "250",
+                    "iso_code": "AX",
+                    "name": "\u00c5land Islands",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "15",
+                    "iso_code": "AZ",
+                    "name": "Azerbaijan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "27",
+                    "iso_code": "BA",
+                    "name": "Bosnia and Herzegovina",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "19",
+                    "iso_code": "BB",
+                    "name": "Barbados",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "18",
+                    "iso_code": "BD",
+                    "name": "Bangladesh",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "21",
+                    "iso_code": "BE",
+                    "name": "Belgium",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "34",
+                    "iso_code": "BF",
+                    "name": "Burkina Faso",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "33",
+                    "iso_code": "BG",
+                    "name": "Bulgaria",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "17",
+                    "iso_code": "BH",
+                    "name": "Bahrain",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "35",
+                    "iso_code": "BI",
+                    "name": "Burundi",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "23",
+                    "iso_code": "BJ",
+                    "name": "Benin",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "255",
+                    "iso_code": "BL",
+                    "name": "Saint Barth",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "24",
+                    "iso_code": "BM",
+                    "name": "Bermuda",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "32",
+                    "iso_code": "BN",
+                    "name": "Brunei Darussalam",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "26",
+                    "iso_code": "BO",
+                    "name": "Bolivia",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": null
+                },
+                {
+                    "id": "263",
+                    "iso_code": "BQ",
+                    "name": "Bonaire, Sint Eustatius and Saba",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "30",
+                    "iso_code": "BR",
+                    "name": "Brazil",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": "940"
+                },
+                {
+                    "id": "16",
+                    "iso_code": "BS",
+                    "name": "Bahamas",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "25",
+                    "iso_code": "BT",
+                    "name": "Bhutan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "29",
+                    "iso_code": "BV",
+                    "name": "Bouvet Island",
+                    "actual": "1",
+                    "continent_id": "2",
+                    "continent_code": "AN",
+                    "continent_description": "Antarctica",
+                    "priority": null
+                },
+                {
+                    "id": "28",
+                    "iso_code": "BW",
+                    "name": "Botswana",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "20",
+                    "iso_code": "BY",
+                    "name": "Belarus",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "22",
+                    "iso_code": "BZ",
+                    "name": "Belize",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "38",
+                    "iso_code": "CA",
+                    "name": "Canada",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": "780"
+                },
+                {
+                    "id": "46",
+                    "iso_code": "CC",
+                    "name": "Cocos (Keeling) Islands",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "236",
+                    "iso_code": "CD",
+                    "name": "Congo, The Democratic Republic of the",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "41",
+                    "iso_code": "CF",
+                    "name": "Central African Republic",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "49",
+                    "iso_code": "CG",
+                    "name": "Congo",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "203",
+                    "iso_code": "CH",
+                    "name": "Switzerland",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "52",
+                    "iso_code": "CI",
+                    "name": "C\u00f4te d'Ivoire",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "50",
+                    "iso_code": "CK",
+                    "name": "Cook Islands",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "43",
+                    "iso_code": "CL",
+                    "name": "Chile",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": "760"
+                },
+                {
+                    "id": "37",
+                    "iso_code": "CM",
+                    "name": "Cameroon",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "44",
+                    "iso_code": "CN",
+                    "name": "China",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "560"
+                },
+                {
+                    "id": "47",
+                    "iso_code": "CO",
+                    "name": "Colombia",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": "680"
+                },
+                {
+                    "id": "51",
+                    "iso_code": "CR",
+                    "name": "Costa Rica",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": "360"
+                },
+                {
+                    "id": "54",
+                    "iso_code": "CU",
+                    "name": "Cuba",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "39",
+                    "iso_code": "CV",
+                    "name": "Cape Verde",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "262",
+                    "iso_code": "CW",
+                    "name": "Cura\u00e7ao",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "45",
+                    "iso_code": "CX",
+                    "name": "Christmas Island",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "55",
+                    "iso_code": "CY",
+                    "name": "Cyprus",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "56",
+                    "iso_code": "CZ",
+                    "name": "Czech Republic",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "81",
+                    "iso_code": "DE",
+                    "name": "Germany",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": "820"
+                },
+                {
+                    "id": "58",
+                    "iso_code": "DJ",
+                    "name": "Djibouti",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "57",
+                    "iso_code": "DK",
+                    "name": "Denmark",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "59",
+                    "iso_code": "DM",
+                    "name": "Dominica",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "60",
+                    "iso_code": "DO",
+                    "name": "Dominican Republic",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "3",
+                    "iso_code": "DZ",
+                    "name": "Algeria",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "62",
+                    "iso_code": "EC",
+                    "name": "Ecuador",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": "440"
+                },
+                {
+                    "id": "67",
+                    "iso_code": "EE",
+                    "name": "Estonia",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "63",
+                    "iso_code": "EG",
+                    "name": "Egypt",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "233",
+                    "iso_code": "EH",
+                    "name": "Western Sahara",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "66",
+                    "iso_code": "ER",
+                    "name": "Eritrea",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "194",
+                    "iso_code": "ES",
+                    "name": "Spain",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": "600"
+                },
+                {
+                    "id": "68",
+                    "iso_code": "ET",
+                    "name": "Ethiopia",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "72",
+                    "iso_code": "FI",
+                    "name": "Finland",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "71",
+                    "iso_code": "FJ",
+                    "name": "Fiji",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "69",
+                    "iso_code": "FK",
+                    "name": "Falkland Islands (Malvinas)",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": null
+                },
+                {
+                    "id": "139",
+                    "iso_code": "FM",
+                    "name": "Micronesia, Federated States of",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "70",
+                    "iso_code": "FO",
+                    "name": "Faroe Islands",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "73",
+                    "iso_code": "FR",
+                    "name": "France",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": "720"
+                },
+                {
+                    "id": "78",
+                    "iso_code": "GA",
+                    "name": "Gabon",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "221",
+                    "iso_code": "GB",
+                    "name": "United Kingdom",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": "840"
+                },
+                {
+                    "id": "86",
+                    "iso_code": "GD",
+                    "name": "Grenada",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "80",
+                    "iso_code": "GE",
+                    "name": "Georgia",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "75",
+                    "iso_code": "GF",
+                    "name": "French Guiana",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": null
+                },
+                {
+                    "id": "251",
+                    "iso_code": "GG",
+                    "name": "Guernsey",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "82",
+                    "iso_code": "GH",
+                    "name": "Ghana",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "83",
+                    "iso_code": "GI",
+                    "name": "Gibraltar",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "85",
+                    "iso_code": "GL",
+                    "name": "Greenland",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "79",
+                    "iso_code": "GM",
+                    "name": "Gambia",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "90",
+                    "iso_code": "GN",
+                    "name": "Guinea",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "87",
+                    "iso_code": "GP",
+                    "name": "Guadeloupe",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "65",
+                    "iso_code": "GQ",
+                    "name": "Equatorial Guinea",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "84",
+                    "iso_code": "GR",
+                    "name": "Greece",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "248",
+                    "iso_code": "GS",
+                    "name": "South Georgia and the South Sandwich Islands",
+                    "actual": "1",
+                    "continent_id": "2",
+                    "continent_code": "AN",
+                    "continent_description": "Antarctica",
+                    "priority": null
+                },
+                {
+                    "id": "89",
+                    "iso_code": "GT",
+                    "name": "Guatemala",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": "400"
+                },
+                {
+                    "id": "88",
+                    "iso_code": "GU",
+                    "name": "Guam",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "91",
+                    "iso_code": "GW",
+                    "name": "Guinea-Bissau",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "92",
+                    "iso_code": "GY",
+                    "name": "Guyana",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": null
+                },
+                {
+                    "id": "96",
+                    "iso_code": "HK",
+                    "name": "Hong Kong",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "380"
+                },
+                {
+                    "id": "94",
+                    "iso_code": "HM",
+                    "name": "Heard Island and McDonald Islands",
+                    "actual": "1",
+                    "continent_id": "2",
+                    "continent_code": "AN",
+                    "continent_description": "Antarctica",
+                    "priority": null
+                },
+                {
+                    "id": "95",
+                    "iso_code": "HN",
+                    "name": "Honduras",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "53",
+                    "iso_code": "HR",
+                    "name": "Croatia",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "93",
+                    "iso_code": "HT",
+                    "name": "Haiti",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "97",
+                    "iso_code": "HU",
+                    "name": "Hungary",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "100",
+                    "iso_code": "ID",
+                    "name": "Indonesia",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "880"
+                },
+                {
+                    "id": "103",
+                    "iso_code": "IE",
+                    "name": "Ireland",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "104",
+                    "iso_code": "IL",
+                    "name": "Israel",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "252",
+                    "iso_code": "IM",
+                    "name": "Isle of Man",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "99",
+                    "iso_code": "IN",
+                    "name": "India",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "900"
+                },
+                {
+                    "id": "31",
+                    "iso_code": "IO",
+                    "name": "British Indian Ocean Territory",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "102",
+                    "iso_code": "IQ",
+                    "name": "Iraq",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "101",
+                    "iso_code": "IR",
+                    "name": "Iran, Islamic Republic of",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "98",
+                    "iso_code": "IS",
+                    "name": "Iceland",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "105",
+                    "iso_code": "IT",
+                    "name": "Italy",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": "700"
+                },
+                {
+                    "id": "253",
+                    "iso_code": "JE",
+                    "name": "Jersey",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "106",
+                    "iso_code": "JM",
+                    "name": "Jamaica",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "108",
+                    "iso_code": "JO",
+                    "name": "Jordan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "107",
+                    "iso_code": "JP",
+                    "name": "Japan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "920"
+                },
+                {
+                    "id": "110",
+                    "iso_code": "KE",
+                    "name": "Kenya",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "115",
+                    "iso_code": "KG",
+                    "name": "Kyrgyzstan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "36",
+                    "iso_code": "KH",
+                    "name": "Cambodia",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "111",
+                    "iso_code": "KI",
+                    "name": "Kiribati",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "48",
+                    "iso_code": "KM",
+                    "name": "Comoros",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "178",
+                    "iso_code": "KN",
+                    "name": "Saint Kitts and Nevis",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "112",
+                    "iso_code": "KP",
+                    "name": "Korea (North), Democratic People's Republic of",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "113",
+                    "iso_code": "KR",
+                    "name": "Korea (South), Republic of",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "300"
+                },
+                {
+                    "id": "114",
+                    "iso_code": "KW",
+                    "name": "Kuwait",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "40",
+                    "iso_code": "KY",
+                    "name": "Cayman Islands",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "109",
+                    "iso_code": "KZ",
+                    "name": "Kazakhstan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "116",
+                    "iso_code": "LA",
+                    "name": "Lao People's Democratic Republic",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "118",
+                    "iso_code": "LB",
+                    "name": "Lebanon",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "179",
+                    "iso_code": "LC",
+                    "name": "Saint Lucia",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "122",
+                    "iso_code": "LI",
+                    "name": "Liechtenstein",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "195",
+                    "iso_code": "LK",
+                    "name": "Sri Lanka",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "120",
+                    "iso_code": "LR",
+                    "name": "Liberia",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "119",
+                    "iso_code": "LS",
+                    "name": "Lesotho",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "123",
+                    "iso_code": "LT",
+                    "name": "Lithuania",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "124",
+                    "iso_code": "LU",
+                    "name": "Luxembourg",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "117",
+                    "iso_code": "LV",
+                    "name": "Latvia",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "121",
+                    "iso_code": "LY",
+                    "name": "Libyan Arab Jamahiriya",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "144",
+                    "iso_code": "MA",
+                    "name": "Morocco",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "141",
+                    "iso_code": "MC",
+                    "name": "Monaco",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "140",
+                    "iso_code": "MD",
+                    "name": "Moldova",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "247",
+                    "iso_code": "ME",
+                    "name": "Montenegro",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "256",
+                    "iso_code": "MF",
+                    "name": "Saint Martin",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "127",
+                    "iso_code": "MG",
+                    "name": "Madagascar",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "133",
+                    "iso_code": "MH",
+                    "name": "Marshall Islands",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "126",
+                    "iso_code": "MK",
+                    "name": "Macedonia, The Former Yugoslav Republic of",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "131",
+                    "iso_code": "ML",
+                    "name": "Mali",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "146",
+                    "iso_code": "MM",
+                    "name": "Myanmar",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "142",
+                    "iso_code": "MN",
+                    "name": "Mongolia",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "125",
+                    "iso_code": "MO",
+                    "name": "Macao",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "159",
+                    "iso_code": "MP",
+                    "name": "Northern Mariana Islands",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "134",
+                    "iso_code": "MQ",
+                    "name": "Martinique",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "135",
+                    "iso_code": "MR",
+                    "name": "Mauritania",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "143",
+                    "iso_code": "MS",
+                    "name": "Montserrat",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "132",
+                    "iso_code": "MT",
+                    "name": "Malta",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "136",
+                    "iso_code": "MU",
+                    "name": "Mauritius",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "130",
+                    "iso_code": "MV",
+                    "name": "Maldives",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "128",
+                    "iso_code": "MW",
+                    "name": "Malawi",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "138",
+                    "iso_code": "MX",
+                    "name": "Mexico",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": "960"
+                },
+                {
+                    "id": "129",
+                    "iso_code": "MY",
+                    "name": "Malaysia",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "640"
+                },
+                {
+                    "id": "145",
+                    "iso_code": "MZ",
+                    "name": "Mozambique",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "147",
+                    "iso_code": "NA",
+                    "name": "Namibia",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "152",
+                    "iso_code": "NC",
+                    "name": "New Caledonia",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "155",
+                    "iso_code": "NE",
+                    "name": "Niger",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "158",
+                    "iso_code": "NF",
+                    "name": "Norfolk Island",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "156",
+                    "iso_code": "NG",
+                    "name": "Nigeria",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": "460"
+                },
+                {
+                    "id": "154",
+                    "iso_code": "NI",
+                    "name": "Nicaragua",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "150",
+                    "iso_code": "NL",
+                    "name": "Netherlands",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "160",
+                    "iso_code": "NO",
+                    "name": "Norway",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "149",
+                    "iso_code": "NP",
+                    "name": "Nepal",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "148",
+                    "iso_code": "NR",
+                    "name": "Nauru",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "157",
+                    "iso_code": "NU",
+                    "name": "Niue",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "153",
+                    "iso_code": "NZ",
+                    "name": "New Zealand",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "161",
+                    "iso_code": "OM",
+                    "name": "Oman",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "164",
+                    "iso_code": "PA",
+                    "name": "Panama",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "167",
+                    "iso_code": "PE",
+                    "name": "Peru",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": "660"
+                },
+                {
+                    "id": "76",
+                    "iso_code": "PF",
+                    "name": "French Polynesia",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "165",
+                    "iso_code": "PG",
+                    "name": "Papua New Guinea",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "168",
+                    "iso_code": "PH",
+                    "name": "Philippines",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "860"
+                },
+                {
+                    "id": "162",
+                    "iso_code": "PK",
+                    "name": "Pakistan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "170",
+                    "iso_code": "PL",
+                    "name": "Poland",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": "320"
+                },
+                {
+                    "id": "197",
+                    "iso_code": "PM",
+                    "name": "Saint Pierre and Miquelon",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "169",
+                    "iso_code": "PN",
+                    "name": "Pitcairn",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "172",
+                    "iso_code": "PR",
+                    "name": "Puerto Rico",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "249",
+                    "iso_code": "PS",
+                    "name": "Palestinian Territory",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "171",
+                    "iso_code": "PT",
+                    "name": "Portugal",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "163",
+                    "iso_code": "PW",
+                    "name": "Palau",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "166",
+                    "iso_code": "PY",
+                    "name": "Paraguay",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": null
+                },
+                {
+                    "id": "173",
+                    "iso_code": "QA",
+                    "name": "Qatar",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "174",
+                    "iso_code": "RE",
+                    "name": "Reunion",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "175",
+                    "iso_code": "RO",
+                    "name": "Romania",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "254",
+                    "iso_code": "RS",
+                    "name": "Serbia",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "176",
+                    "iso_code": "RU",
+                    "name": "Russian Federation",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": "740"
+                },
+                {
+                    "id": "177",
+                    "iso_code": "RW",
+                    "name": "Rwanda",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "184",
+                    "iso_code": "SA",
+                    "name": "Saudi Arabia",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "191",
+                    "iso_code": "SB",
+                    "name": "Solomon Islands",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "186",
+                    "iso_code": "SC",
+                    "name": "Seychelles",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "198",
+                    "iso_code": "SD",
+                    "name": "Sudan",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "202",
+                    "iso_code": "SE",
+                    "name": "Sweden",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "188",
+                    "iso_code": "SG",
+                    "name": "Singapore",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "500"
+                },
+                {
+                    "id": "196",
+                    "iso_code": "SH",
+                    "name": "Saint Helena",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "190",
+                    "iso_code": "SI",
+                    "name": "Slovenia",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "200",
+                    "iso_code": "SJ",
+                    "name": "Svalbard and Jan Mayen",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "189",
+                    "iso_code": "SK",
+                    "name": "Slovakia",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "187",
+                    "iso_code": "SL",
+                    "name": "Sierra Leone",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "182",
+                    "iso_code": "SM",
+                    "name": "San Marino",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "185",
+                    "iso_code": "SN",
+                    "name": "Senegal",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "192",
+                    "iso_code": "SO",
+                    "name": "Somalia",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "199",
+                    "iso_code": "SR",
+                    "name": "Suriname",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": null
+                },
+                {
+                    "id": "265",
+                    "iso_code": "SS",
+                    "name": "South Sudan",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "183",
+                    "iso_code": "ST",
+                    "name": "Sao Tome and Principe",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "64",
+                    "iso_code": "SV",
+                    "name": "El Salvador",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "264",
+                    "iso_code": "SX",
+                    "name": "Sint Maarten",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "204",
+                    "iso_code": "SY",
+                    "name": "Syrian Arab Republic",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "201",
+                    "iso_code": "SZ",
+                    "name": "Swaziland",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "216",
+                    "iso_code": "TC",
+                    "name": "Turks and Caicos Islands",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "42",
+                    "iso_code": "TD",
+                    "name": "Chad",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "77",
+                    "iso_code": "TF",
+                    "name": "French Southern Territories",
+                    "actual": "1",
+                    "continent_id": "2",
+                    "continent_code": "AN",
+                    "continent_description": "Antarctica",
+                    "priority": null
+                },
+                {
+                    "id": "209",
+                    "iso_code": "TG",
+                    "name": "Togo",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "208",
+                    "iso_code": "TH",
+                    "name": "Thailand",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "540"
+                },
+                {
+                    "id": "206",
+                    "iso_code": "TJ",
+                    "name": "Tajikistan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "210",
+                    "iso_code": "TK",
+                    "name": "Tokelau",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "61",
+                    "iso_code": "TL",
+                    "name": "Timor-Leste",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "215",
+                    "iso_code": "TM",
+                    "name": "Turkmenistan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "213",
+                    "iso_code": "TN",
+                    "name": "Tunisia",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "211",
+                    "iso_code": "TO",
+                    "name": "Tonga",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "214",
+                    "iso_code": "TR",
+                    "name": "Turkey",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": "580"
+                },
+                {
+                    "id": "212",
+                    "iso_code": "TT",
+                    "name": "Trinidad and Tobago",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "217",
+                    "iso_code": "TV",
+                    "name": "Tuvalu",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "205",
+                    "iso_code": "TW",
+                    "name": "Taiwan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "520"
+                },
+                {
+                    "id": "207",
+                    "iso_code": "TZ",
+                    "name": "Tanzania, United Republic of",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "219",
+                    "iso_code": "UA",
+                    "name": "Ukraine",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": "420"
+                },
+                {
+                    "id": "218",
+                    "iso_code": "UG",
+                    "name": "Uganda",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "223",
+                    "iso_code": "UM",
+                    "name": "United States Minor Outlying Islands",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "222",
+                    "iso_code": "US",
+                    "name": "United States",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": "980"
+                },
+                {
+                    "id": "224",
+                    "iso_code": "UY",
+                    "name": "Uruguay",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": null
+                },
+                {
+                    "id": "225",
+                    "iso_code": "UZ",
+                    "name": "Uzbekistan",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "227",
+                    "iso_code": "VA",
+                    "name": "Vatican City State (Holy See)",
+                    "actual": "1",
+                    "continent_id": "4",
+                    "continent_code": "EU",
+                    "continent_description": "Europe",
+                    "priority": null
+                },
+                {
+                    "id": "180",
+                    "iso_code": "VC",
+                    "name": "Saint Vincent and The Grenadines",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "228",
+                    "iso_code": "VE",
+                    "name": "Venezuela",
+                    "actual": "1",
+                    "continent_id": "7",
+                    "continent_code": "SA",
+                    "continent_description": "South America",
+                    "priority": null
+                },
+                {
+                    "id": "230",
+                    "iso_code": "VG",
+                    "name": "Virgin Islands, British",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "231",
+                    "iso_code": "VI",
+                    "name": "Virgin Islands, U.S.",
+                    "actual": "1",
+                    "continent_id": "5",
+                    "continent_code": "NA",
+                    "continent_description": "North America",
+                    "priority": null
+                },
+                {
+                    "id": "229",
+                    "iso_code": "VN",
+                    "name": "Viet Nam",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": "340"
+                },
+                {
+                    "id": "226",
+                    "iso_code": "VU",
+                    "name": "Vanuatu",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "232",
+                    "iso_code": "WF",
+                    "name": "Wallis and Futuna",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "181",
+                    "iso_code": "WS",
+                    "name": "Samoa",
+                    "actual": "1",
+                    "continent_id": "6",
+                    "continent_code": "OC",
+                    "continent_description": "Oceania",
+                    "priority": null
+                },
+                {
+                    "id": "266",
+                    "iso_code": "XK",
+                    "name": "Kosovo",
+                    "actual": "1",
+                    "continent_id": null,
+                    "continent_code": null,
+                    "continent_description": null,
+                    "priority": null
+                },
+                {
+                    "id": "234",
+                    "iso_code": "YE",
+                    "name": "Yemen",
+                    "actual": "1",
+                    "continent_id": "3",
+                    "continent_code": "AS",
+                    "continent_description": "Asia",
+                    "priority": null
+                },
+                {
+                    "id": "137",
+                    "iso_code": "YT",
+                    "name": "Mayotte",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "193",
+                    "iso_code": "ZA",
+                    "name": "South Africa",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": "480"
+                },
+                {
+                    "id": "237",
+                    "iso_code": "ZM",
+                    "name": "Zambia",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                },
+                {
+                    "id": "238",
+                    "iso_code": "ZW",
+                    "name": "Zimbabwe",
+                    "actual": "1",
+                    "continent_id": "1",
+                    "continent_code": "AF",
+                    "continent_description": "Africa",
+                    "priority": null
+                }
+            ]
+        }
+    

@@ -10,23 +10,9 @@ export interface Language {
   label: string;
 }
 
-export const REGIONS: Region[] = [
-  { code: "US", label: "United States" },
-  { code: "GB", label: "United Kingdom" },
-  { code: "CA", label: "Canada" },
-  { code: "AU", label: "Australia" },
-  { code: "DE", label: "Germany" },
-  { code: "FR", label: "France" },
-  { code: "ES", label: "Spain" },
-  { code: "IT", label: "Italy" },
-  { code: "BR", label: "Brazil" },
-  { code: "MX", label: "Mexico" },
-  { code: "JP", label: "Japan" },
-  { code: "KR", label: "South Korea" },
-  { code: "IN", label: "India" },
-  { code: "NG", label: "Nigeria" },
-  { code: "ZA", label: "South Africa" },
-];
+import { COUNTRIES } from "@/lib/countries";
+
+export const REGIONS: Region[] = COUNTRIES;
 
 export const LANGUAGES: Language[] = [
   { code: "English", label: "English" },

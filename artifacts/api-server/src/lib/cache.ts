@@ -47,6 +47,8 @@ export async function cached<T>(
   const hit = await getCached<T>(key);
   if (hit !== null) return hit;
   const value = await producer();
-  await setCached(key, value, ttlSeconds);
+  if (value !== null && value !== undefined) {
+    await setCached(key, value, ttlSeconds);
+  }
   return value;
 }
