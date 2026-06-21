@@ -1,0 +1,195 @@
+import { GoogleGenAI, Type } from "@google/genai";
+
+const MODEL = "gemini-2.5-flash";
+
+const HISTORIAN_PERSONA =
+  "You are DigDeep's resident Music Historian: a world-class musicologist, " +
+  "cultural critic, and crate-digging record-store obsessive. You write with " +
+  "authority, warmth, and wonder. You are precise about facts and never invent " +
+  "specific statistics, chart positions, or sales numbers you are not confident " +
+  "about. When uncertain, you speak in qualified, historically-grounded terms " +
+  "rather than fabricating precise figures. Your prose is vivid but never purple.";
+
+export function getGeminiClient(): GoogleGenAI {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is not configured");
+  }
+  return new GoogleGenAI({ apiKey });
+}
+
+export function isGeminiConfigured(): boolean {
+  return Boolean(process.env.GEMINI_API_KEY);
+}
+
+async function generateJson<T>(
+  prompt: string,
+  responseSchema: object,
+): Promise<T> {
+  const ai = getGeminiClient();
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: prompt,
+    config: {
+      systemInstruction: HISTORIAN_PERSONA,
+      responseMimeType: "application/json",
+      responseSchema,
+      temperature: 0.8,
+    },
+  });
+  const text = response.text;
+  if (!text) {
+    throw new Error("Gemini returned an empty response");
+  }
+  return JSON.parse(text) as T;
+}
+
+const creditPersonSchema = {
+  type: Type.OBJECT,
+  properties: {
+    name: { type: Type.STRING },
+    role: { type: Type.STRING },
+  },
+  required: ["name", "role"],
+};
+
+const deepDiveSchema = {
+  type: Type.OBJECT,
+  properties: {
+    overview: { type: Type.STRING },
+    historicalContext: { type: Type.STRING },
+    culturalImpact: { type: Type.STRING },
+    musicalAnalysis: { type: Type.STRING },
+    legacy: { type: Type.STRING },
+    funFacts: { type: Type.ARRAY, items: { type: Type.STRING } },
+    keyPeople: { type: Type.ARRAY, items: creditPersonSchema },
+    timeline: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          year: { type: Type.STRING },
+          event: { type: Type.STRING },
+        },
+        required: ["year", "event"],
+      },
+    },
+  },
+  required: [
+    "overview",
+    "historicalContext",
+    "culturalImpact",
+    "musicalAnalysis",
+    "legacy",
+    "funFacts",
+    "keyPeople",
+    "timeline",
+  ],
+};
+
+export interface DeepDiveRequest {
+  title: string;
+  artist: string;
+  album?: string;
+  releaseDate?: string;
+}
+
+export async function generateDeepDive(req: DeepDiveRequest): Promise<unknown> {
+  const meta = [
+    `Song: "${req.title}"`,
+    `Artist: ${req.artist}`,
+    req.album ? `Album: ${req.album}` : null,
+    req.releaseDate ? `Released: ${req.releaseDate}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const prompt =
+    `Write a rich, liner-notes-quality deep dive on the following song.\n\n${meta}\n\n` +
+    `Provide:\n` +
+    `- overview: an evocative 2-3 sentence hook that captures why this song matters.\n` +
+    `- historicalContext: the moment in time and scene the song emerged from.\n` +
+    `- culturalImpact: how it landed and rippled through culture.\n` +
+    `- musicalAnalysis: instrumentation, structure, production, vocal approach, harmony/rhythm in accessible terms.\n` +
+    `- legacy: its enduring influence and how it is remembered today.\n` +
+    `- funFacts: 4-6 genuinely interesting, specific facts (avoid inventing precise numbers you are unsure of).\n` +
+    `- keyPeople: the important people behind it (writers, producers, performers, engineers) with their roles.\n` +
+    `- timeline: 4-6 milestone moments, each with a year (string) and a short event description.`;
+
+  return generateJson(prompt, deepDiveSchema);
+}
+
+const lyricsAnalysisSchema = {
+  type: Type.OBJECT,
+  properties: {
+    summary: { type: Type.STRING },
+    interpretation: { type: Type.STRING },
+    mood: { type: Type.STRING },
+    themes: { type: Type.ARRAY, items: { type: Type.STRING } },
+    literaryDevices: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          device: { type: Type.STRING },
+          example: { type: Type.STRING },
+          explanation: { type: Type.STRING },
+        },
+        required: ["device", "example"],
+      },
+    },
+  },
+  required: ["summary", "interpretation", "mood", "themes", "literaryDevices"],
+};
+
+export interface LyricsAnalysisRequest {
+  title: string;
+  artist: string;
+  lyrics?: string;
+}
+
+export async function analyzeLyrics(
+  req: LyricsAnalysisRequest,
+): Promise<unknown> {
+  const lyricsBlock = req.lyrics
+    ? `Here are the lyrics (or an excerpt):\n"""\n${req.lyrics.slice(0, 6000)}\n"""`
+    : `The full lyrics are not provided; rely on your knowledge of the song.`;
+
+  const prompt =
+    `Analyze the lyrics of "${req.title}" by ${req.artist}.\n\n${lyricsBlock}\n\n` +
+    `Provide:\n` +
+    `- summary: a concise summary of what the lyrics are about.\n` +
+    `- interpretation: a thoughtful interpretation of meaning and subtext.\n` +
+    `- mood: the dominant emotional mood in a few words.\n` +
+    `- themes: 3-6 central themes.\n` +
+    `- literaryDevices: notable devices (metaphor, imagery, repetition, etc.), each with a short example line and an explanation.`;
+
+  return generateJson(prompt, lyricsAnalysisSchema);
+}
+
+const historySchema = {
+  type: Type.ARRAY,
+  items: {
+    type: Type.OBJECT,
+    properties: {
+      year: { type: Type.INTEGER },
+      title: { type: Type.STRING },
+      description: { type: Type.STRING },
+      artist: { type: Type.STRING },
+    },
+    required: ["year", "title"],
+  },
+};
+
+export async function generateHistoryToday(
+  monthDay: string,
+): Promise<unknown> {
+  const prompt =
+    `Today is ${monthDay}. List 6-8 notable, factual events in music and pop-culture ` +
+    `history that happened on this calendar date (any year). Include album releases, ` +
+    `landmark performances, chart milestones, formations/breakups, and births of major ` +
+    `musicians. For each: the year (integer), a short title, a one-sentence description, ` +
+    `and the primary artist involved if applicable. Only include events you are confident are real.`;
+
+  return generateJson(prompt, historySchema);
+}

@@ -3,13 +3,23 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: DigDeep music intelligence & pop-culture history API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: discovery
+    description: Search and charts
+  - name: track
+    description: Track details, lyrics, credits, analytics
+  - name: intelligence
+    description: Gemini-powered deep dives and lyric analysis
+  - name: media
+    description: Stem separation and text-to-speech
+  - name: events
+    description: Live events
 paths:
   /healthz:
     get:
@@ -24,6 +34,297 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /search:
+    get:
+      operationId: searchTracks
+      tags: [discovery]
+      summary: Search tracks
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Matching tracks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Track"
+
+  /charts:
+    get:
+      operationId: getCharts
+      tags: [discovery]
+      summary: Trending tracks chart
+      parameters:
+        - name: genre
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Chart tracks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Track"
+
+  /history-today:
+    get:
+      operationId: getHistoryToday
+      tags: [discovery]
+      summary: On this day in music history
+      responses:
+        "200":
+          description: Historical events for today
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryEvent"
+
+  /track/{id}:
+    get:
+      operationId: getTrack
+      tags: [track]
+      summary: Track details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Track detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackDetail"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /track/{id}/lyrics:
+    get:
+      operationId: getLyrics
+      tags: [track]
+      summary: Track lyrics
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lyrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lyrics"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /track/{id}/credits:
+    get:
+      operationId: getCredits
+      tags: [track]
+      summary: Track credits
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Credits
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Credits"
+
+  /track/{id}/streaming:
+    get:
+      operationId: getStreamingStats
+      tags: [track]
+      summary: Streaming statistics
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Streaming stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StreamingStats"
+
+  /track/{id}/audio-analysis:
+    get:
+      operationId: getAudioAnalysis
+      tags: [track]
+      summary: Audio / musicology analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Audio analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AudioAnalysis"
+
+  /deep-dive:
+    post:
+      operationId: createDeepDive
+      tags: [intelligence]
+      summary: Gemini deep-dive on a track
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeepDiveInput"
+      responses:
+        "200":
+          description: Deep dive
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeepDive"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /lyrics-analysis:
+    post:
+      operationId: analyzeLyrics
+      tags: [intelligence]
+      summary: Gemini lyric analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LyricsAnalysisInput"
+      responses:
+        "200":
+          description: Lyric analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LyricsAnalysis"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /stems:
+    post:
+      operationId: separateStems
+      tags: [media]
+      summary: Separate audio stems (LALAL.ai)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StemsInput"
+      responses:
+        "200":
+          description: Stem separation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StemsResult"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /tts:
+    post:
+      operationId: synthesizeSpeech
+      tags: [media]
+      summary: Narrate text (ElevenLabs)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TtsInput"
+      responses:
+        "200":
+          description: Audio result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TtsResult"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /events:
+    get:
+      operationId: getEvents
+      tags: [events]
+      summary: Upcoming live events for an artist
+      parameters:
+        - name: artist
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EventItem"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +335,374 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    Track:
+      type: object
+      required: [id, title, artist]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        artist:
+          type: string
+        album:
+          type: ["string", "null"]
+        artworkUrl:
+          type: ["string", "null"]
+        previewUrl:
+          type: ["string", "null"]
+        releaseDate:
+          type: ["string", "null"]
+        genre:
+          type: ["string", "null"]
+        durationMs:
+          type: ["integer", "null"]
+
+    TrackDetail:
+      type: object
+      required: [id, title, artist]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        artist:
+          type: string
+        album:
+          type: ["string", "null"]
+        artworkUrl:
+          type: ["string", "null"]
+        previewUrl:
+          type: ["string", "null"]
+        releaseDate:
+          type: ["string", "null"]
+        genre:
+          type: ["string", "null"]
+        durationMs:
+          type: ["integer", "null"]
+        trackNumber:
+          type: ["integer", "null"]
+        discNumber:
+          type: ["integer", "null"]
+        country:
+          type: ["string", "null"]
+        explicit:
+          type: ["boolean", "null"]
+        appleMusicUrl:
+          type: ["string", "null"]
+
+    Lyrics:
+      type: object
+      required: [trackId]
+      properties:
+        trackId:
+          type: string
+        body:
+          type: ["string", "null"]
+        language:
+          type: ["string", "null"]
+        copyright:
+          type: ["string", "null"]
+        provider:
+          type: ["string", "null"]
+        instrumental:
+          type: ["boolean", "null"]
+        richsync:
+          type: array
+          items:
+            $ref: "#/components/schemas/LyricLine"
+
+    LyricLine:
+      type: object
+      required: [text, startMs]
+      properties:
+        text:
+          type: string
+        startMs:
+          type: integer
+        endMs:
+          type: ["integer", "null"]
+
+    Credits:
+      type: object
+      required: [trackId]
+      properties:
+        trackId:
+          type: string
+        people:
+          type: array
+          items:
+            $ref: "#/components/schemas/CreditPerson"
+        labels:
+          type: array
+          items:
+            type: string
+        publishers:
+          type: array
+          items:
+            type: string
+
+    CreditPerson:
+      type: object
+      required: [name, role]
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+
+    StreamingStats:
+      type: object
+      required: [trackId]
+      properties:
+        trackId:
+          type: string
+        spotifyStreams:
+          type: ["integer", "null"]
+        spotifyPopularity:
+          type: ["integer", "null"]
+        playlistReach:
+          type: ["integer", "null"]
+        playlistCount:
+          type: ["integer", "null"]
+        tiktokVideos:
+          type: ["integer", "null"]
+        shazamCount:
+          type: ["integer", "null"]
+        youtubeViews:
+          type: ["integer", "null"]
+        platforms:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlatformStat"
+
+    PlatformStat:
+      type: object
+      required: [platform, value]
+      properties:
+        platform:
+          type: string
+        value:
+          type: integer
+        label:
+          type: ["string", "null"]
+
+    AudioAnalysis:
+      type: object
+      required: [trackId]
+      properties:
+        trackId:
+          type: string
+        bpm:
+          type: ["number", "null"]
+        key:
+          type: ["string", "null"]
+        mode:
+          type: ["string", "null"]
+        energy:
+          type: ["number", "null"]
+        valence:
+          type: ["number", "null"]
+        danceability:
+          type: ["number", "null"]
+        acousticness:
+          type: ["number", "null"]
+        instrumentalness:
+          type: ["number", "null"]
+        moods:
+          type: array
+          items:
+            type: string
+        genres:
+          type: array
+          items:
+            type: string
+        instruments:
+          type: array
+          items:
+            type: string
+
+    HistoryEvent:
+      type: object
+      required: [year, title]
+      properties:
+        year:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        artist:
+          type: ["string", "null"]
+
+    DeepDiveInput:
+      type: object
+      required: [title, artist]
+      properties:
+        trackId:
+          type: string
+        title:
+          type: string
+        artist:
+          type: string
+        album:
+          type: string
+        releaseDate:
+          type: string
+
+    DeepDive:
+      type: object
+      required: [overview]
+      properties:
+        overview:
+          type: string
+        historicalContext:
+          type: string
+        culturalImpact:
+          type: string
+        musicalAnalysis:
+          type: string
+        legacy:
+          type: string
+        funFacts:
+          type: array
+          items:
+            type: string
+        keyPeople:
+          type: array
+          items:
+            $ref: "#/components/schemas/CreditPerson"
+        timeline:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimelineEntry"
+
+    TimelineEntry:
+      type: object
+      required: [year, event]
+      properties:
+        year:
+          type: string
+        event:
+          type: string
+
+    LyricsAnalysisInput:
+      type: object
+      required: [title, artist]
+      properties:
+        trackId:
+          type: string
+        title:
+          type: string
+        artist:
+          type: string
+        lyrics:
+          type: string
+
+    LyricsAnalysis:
+      type: object
+      required: [summary]
+      properties:
+        summary:
+          type: string
+        interpretation:
+          type: string
+        mood:
+          type: string
+        themes:
+          type: array
+          items:
+            type: string
+        literaryDevices:
+          type: array
+          items:
+            $ref: "#/components/schemas/LiteraryDevice"
+
+    LiteraryDevice:
+      type: object
+      required: [device, example]
+      properties:
+        device:
+          type: string
+        example:
+          type: string
+        explanation:
+          type: ["string", "null"]
+
+    StemsInput:
+      type: object
+      required: [audioUrl]
+      properties:
+        audioUrl:
+          type: string
+        trackId:
+          type: string
+        stem:
+          type: string
+
+    StemsResult:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+        taskId:
+          type: ["string", "null"]
+        stems:
+          type: array
+          items:
+            $ref: "#/components/schemas/StemTrack"
+
+    StemTrack:
+      type: object
+      required: [name, url]
+      properties:
+        name:
+          type: string
+        url:
+          type: string
+
+    TtsInput:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+        voiceId:
+          type: string
+
+    TtsResult:
+      type: object
+      required: [audioBase64]
+      properties:
+        audioBase64:
+          type: string
+        contentType:
+          type: string
+
+    EventItem:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        venue:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        date:
+          type: ["string", "null"]
+        ticketUrl:
+          type: ["string", "null"]
