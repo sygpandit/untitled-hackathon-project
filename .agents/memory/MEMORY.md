@@ -1,1 +1,2 @@
-- [Monorepo db project references](db-project-references.md) — editing lib/db schema requires rebuilding its declarations or consumers fail to typecheck.
+- [Songstats string numerics](songstats-quirks.md) — Songstats stat fields arrive as strings; coerce before Zod number schemas or you get 500s.
+- [Cache key conventions](cache-keys.md) — hash NFC-normalized UTF-8 for intl content (never ASCII slug); table is `cache_entries`; bump `:vN:` prefix on shape changes.

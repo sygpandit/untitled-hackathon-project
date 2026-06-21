@@ -11,4 +11,8 @@ export interface LyricsAnalysisInput {
   title: string;
   artist: string;
   lyrics?: string;
+  /** A single lyric line to interpret in the context of the song. */
+  line?: string;
+  /** Preferred output language (e.g. English, Spanish). */
+  language?: string;
 }

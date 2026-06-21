@@ -17,7 +17,16 @@ interface SearchResponse {
 
 interface StatSource {
   source?: string;
-  data?: Record<string, number | undefined>;
+  data?: Record<string, unknown>;
+}
+
+function num(value: unknown): number | null {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value === "string") {
+    const n = Number(value.replace(/,/g, ""));
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
 }
 
 interface StatsResponse {
@@ -63,7 +72,7 @@ export async function getStreamingStats(
     });
     const stats = data.stats ?? [];
 
-    const bySource = (name: string): Record<string, number | undefined> =>
+    const bySource = (name: string): Record<string, unknown> =>
       stats.find((s) => s.source === name)?.data ?? {};
 
     const spotify = bySource("spotify");
@@ -76,26 +85,22 @@ export async function getStreamingStats(
       value: number;
       label: string | null;
     }[] = [];
-    const push = (
-      platform: string,
-      value: number | undefined,
-      label: string,
-    ) => {
-      if (typeof value === "number") platforms.push({ platform, value, label });
+    const push = (platform: string, value: number | null, label: string) => {
+      if (value !== null) platforms.push({ platform, value, label });
     };
-    push("spotify", spotify.streams_total, "Streams");
-    push("youtube", youtube.video_views_total, "Views");
-    push("tiktok", tiktok.videos_total, "Videos");
-    push("shazam", shazam.shazams_total, "Shazams");
+    push("spotify", num(spotify.streams_total), "Streams");
+    push("youtube", num(youtube.video_views_total), "Views");
+    push("tiktok", num(tiktok.videos_total), "Videos");
+    push("shazam", num(shazam.shazams_total), "Shazams");
 
     return {
-      spotifyStreams: spotify.streams_total ?? null,
-      spotifyPopularity: spotify.popularity_current ?? null,
-      playlistReach: spotify.playlists_reach_total ?? null,
-      playlistCount: spotify.playlists_total ?? null,
-      tiktokVideos: tiktok.videos_total ?? null,
-      shazamCount: shazam.shazams_total ?? null,
-      youtubeViews: youtube.video_views_total ?? null,
+      spotifyStreams: num(spotify.streams_total),
+      spotifyPopularity: num(spotify.popularity_current),
+      playlistReach: num(spotify.playlists_reach_total),
+      playlistCount: num(spotify.playlists_total),
+      tiktokVideos: num(tiktok.videos_total),
+      shazamCount: num(shazam.shazams_total),
+      youtubeViews: num(youtube.video_views_total),
       platforms,
     };
   } catch {

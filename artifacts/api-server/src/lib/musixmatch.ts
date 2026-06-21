@@ -63,12 +63,79 @@ interface MxmTrackBody {
     header: MxmHeader;
     body: {
       track?: {
+        commontrack_id?: number;
         album_name?: string;
         artist_name?: string;
         track_share_url?: string;
       };
     };
   };
+}
+
+interface MxmRichsyncBody {
+  message: {
+    header: MxmHeader;
+    body: {
+      richsync?: {
+        richsync_body?: string;
+      };
+    };
+  };
+}
+
+interface RichsyncEntry {
+  ts: number;
+  te?: number;
+  x: string;
+}
+
+export interface RichsyncLine {
+  text: string;
+  startMs: number;
+  endMs: number | null;
+}
+
+async function getCommonTrackId(
+  title: string,
+  artist: string,
+  apikey: string,
+): Promise<number | null> {
+  const url =
+    `${BASE}/matcher.track.get?q_track=${encodeURIComponent(title)}` +
+    `&q_artist=${encodeURIComponent(artist)}&apikey=${apikey}`;
+  const data = await fetchJson<MxmTrackBody>(url);
+  if (data.message.header.status_code !== 200) return null;
+  return data.message.body.track?.commontrack_id ?? null;
+}
+
+export async function getRichsync(
+  title: string,
+  artist: string,
+): Promise<RichsyncLine[]> {
+  const apikey = key();
+  if (!apikey) return [];
+  try {
+    const commontrackId = await getCommonTrackId(title, artist, apikey);
+    if (!commontrackId) return [];
+    const url =
+      `${BASE}/track.richsync.get?commontrack_id=${commontrackId}` +
+      `&apikey=${apikey}`;
+    const data = await fetchJson<MxmRichsyncBody>(url);
+    if (data.message.header.status_code !== 200) return [];
+    const raw = data.message.body.richsync?.richsync_body;
+    if (!raw) return [];
+    const entries = JSON.parse(raw) as RichsyncEntry[];
+    if (!Array.isArray(entries)) return [];
+    return entries
+      .filter((e) => typeof e.x === "string" && e.x.trim().length > 0)
+      .map((e) => ({
+        text: e.x,
+        startMs: Math.round((e.ts ?? 0) * 1000),
+        endMs: typeof e.te === "number" ? Math.round(e.te * 1000) : null,
+      }));
+  } catch {
+    return [];
+  }
 }
 
 export interface NormalizedCredits {

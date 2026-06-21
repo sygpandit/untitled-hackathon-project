@@ -13,7 +13,7 @@ import {
 } from "@workspace/api-zod";
 import { cached } from "../lib/cache";
 import { lookupTrack, type NormalizedTrackDetail } from "../lib/itunes";
-import { getLyrics, getCredits } from "../lib/musixmatch";
+import { getLyrics, getCredits, getRichsync } from "../lib/musixmatch";
 import { getStreamingStats } from "../lib/songstats";
 import { getAudioAnalysis } from "../lib/cyanite";
 
@@ -49,9 +49,12 @@ router.get("/track/:id/lyrics", async (req, res): Promise<void> => {
     res.status(404).json({ error: "Track not found" });
     return;
   }
-  const lyrics = await cached(`lyrics:${id}`, 86400, () =>
-    getLyrics(track.title, track.artist),
-  );
+  const [lyrics, richsync] = await Promise.all([
+    cached(`lyrics:${id}`, 86400, () => getLyrics(track.title, track.artist)),
+    cached(`richsync:${id}`, 86400, () =>
+      getRichsync(track.title, track.artist),
+    ),
+  ]);
   res.json(
     GetLyricsResponse.parse({
       trackId: id,
@@ -60,7 +63,7 @@ router.get("/track/:id/lyrics", async (req, res): Promise<void> => {
       copyright: lyrics?.copyright ?? null,
       provider: lyrics?.provider ?? null,
       instrumental: lyrics?.instrumental ?? null,
-      richsync: [],
+      richsync: richsync ?? [],
     }),
   );
 });
@@ -102,7 +105,7 @@ router.get("/track/:id/streaming", async (req, res): Promise<void> => {
     res.status(404).json({ error: "Track not found" });
     return;
   }
-  const stats = await cached(`streaming:${id}`, 21600, () =>
+  const stats = await cached(`streaming:v2:${id}`, 21600, () =>
     getStreamingStats(track.title, track.artist),
   );
   res.json(

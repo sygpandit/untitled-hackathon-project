@@ -51,6 +51,12 @@ paths:
           required: false
           schema:
             type: integer
+        - name: country
+          in: query
+          required: false
+          description: ISO 3166-1 alpha-2 storefront/region code (e.g. US, GB).
+          schema:
+            type: string
       responses:
         "200":
           description: Matching tracks
@@ -70,6 +76,12 @@ paths:
         - name: genre
           in: query
           required: false
+          schema:
+            type: string
+        - name: country
+          in: query
+          required: false
+          description: ISO 3166-1 alpha-2 storefront/region code (e.g. US, GB).
           schema:
             type: string
       responses:
@@ -557,6 +569,9 @@ components:
           type: string
         releaseDate:
           type: string
+        language:
+          type: string
+          description: Preferred output language (e.g. English, Spanish).
 
     DeepDive:
       type: object
@@ -606,6 +621,12 @@ components:
           type: string
         lyrics:
           type: string
+        line:
+          type: string
+          description: A single lyric line to interpret in the context of the song.
+        language:
+          type: string
+          description: Preferred output language (e.g. English, Spanish).
 
     LyricsAnalysis:
       type: object

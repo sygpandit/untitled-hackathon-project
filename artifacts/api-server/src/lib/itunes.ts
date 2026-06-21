@@ -63,13 +63,20 @@ function toTrack(r: ITunesResult): NormalizedTrack | null {
   };
 }
 
+function normalizeCountry(country?: string): string {
+  const c = (country ?? "").trim().toUpperCase();
+  return /^[A-Z]{2}$/.test(c) ? c : "US";
+}
+
 export async function searchTracks(
   q: string,
   limit = 25,
+  country?: string,
 ): Promise<NormalizedTrack[]> {
   const url =
     `https://itunes.apple.com/search?term=${encodeURIComponent(q)}` +
-    `&entity=song&limit=${Math.min(Math.max(limit, 1), 50)}`;
+    `&entity=song&limit=${Math.min(Math.max(limit, 1), 50)}` +
+    `&country=${normalizeCountry(country)}`;
   const data = await fetchJson<ITunesResponse>(url);
   return data.results
     .map(toTrack)
@@ -111,9 +118,11 @@ interface AppleRssFeed {
   feed?: { results?: AppleRssEntry[] };
 }
 
-export async function chartTracks(): Promise<NormalizedTrack[]> {
-  const url =
-    "https://rss.applemarketingtools.com/api/v2/us/music/most-played/50/songs.json";
+export async function chartTracks(
+  country?: string,
+): Promise<NormalizedTrack[]> {
+  const cc = normalizeCountry(country).toLowerCase();
+  const url = `https://rss.applemarketingtools.com/api/v2/${cc}/music/most-played/50/songs.json`;
   const data = await fetchJson<AppleRssFeed>(url);
   const entries = data.feed?.results ?? [];
   return entries.map((e) => ({

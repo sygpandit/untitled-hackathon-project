@@ -9,4 +9,8 @@
 export type SearchTracksParams = {
 q: string;
 limit?: number;
+/**
+ * ISO 3166-1 alpha-2 storefront/region code (e.g. US, GB).
+ */
+country?: string;
 };

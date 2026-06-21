@@ -16,18 +16,23 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2 } from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { PreferencesSelector } from "@/components/preferences-selector";
+import { usePreferences } from "@/hooks/use-preferences";
+import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3 } from "lucide-react";
 import { SiSpotify, SiTiktok, SiYoutube, SiShazam, SiApple } from "react-icons/si";
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
 
 function DeepDiveSection({ trackId, trackTitle, trackArtist }: { trackId: string, trackTitle: string, trackArtist: string }) {
   const { mutate: generateDeepDive, isPending, data: deepDive } = useCreateDeepDive();
   const { mutate: synthesize, isPending: isTtsPending, data: ttsData } = useSynthesizeSpeech();
+  const { language } = usePreferences();
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const handleGenerate = () => {
-    generateDeepDive({ data: { trackId, title: trackTitle, artist: trackArtist } });
+    generateDeepDive({ data: { trackId, title: trackTitle, artist: trackArtist, language } });
   };
 
   const handleTts = () => {
@@ -124,80 +129,227 @@ function DeepDiveSection({ trackId, trackTitle, trackArtist }: { trackId: string
   );
 }
 
+function formatTimestamp(ms: number): string {
+  const totalSeconds = Math.floor(ms / 1000);
+  const m = Math.floor(totalSeconds / 60);
+  const s = totalSeconds % 60;
+  return `${m}:${s.toString().padStart(2, "0")}`;
+}
+
+function LineAnalysisDrawer({
+  trackTitle,
+  trackArtist,
+  fullLyrics,
+  activeLine,
+  open,
+  onOpenChange,
+}: {
+  trackTitle: string;
+  trackArtist: string;
+  fullLyrics: string;
+  activeLine: string | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const { language } = usePreferences();
+  const { mutate: analyzeLyrics, isPending, data: analysis, reset } = useAnalyzeLyrics();
+
+  useEffect(() => {
+    if (open && activeLine) {
+      reset();
+      analyzeLyrics({
+        data: {
+          title: trackTitle,
+          artist: trackArtist,
+          line: activeLine,
+          lyrics: fullLyrics || undefined,
+          language,
+        },
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, activeLine]);
+
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent className="w-full sm:max-w-lg overflow-hidden flex flex-col" data-testid="drawer-line-analysis">
+        <SheetHeader className="text-left">
+          <SheetTitle className="font-serif text-2xl flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-primary" /> Line Analysis
+          </SheetTitle>
+          <SheetDescription className="font-serif italic text-base text-foreground/80 border-l-2 border-primary pl-3 mt-2" data-testid="text-active-line">
+            "{activeLine}"
+          </SheetDescription>
+        </SheetHeader>
+
+        <ScrollArea className="flex-1 -mx-6 px-6 mt-4">
+          {isPending && (
+            <div className="flex flex-col items-center justify-center py-16 text-center" data-testid="loading-line-analysis">
+              <Loader2 className="w-8 h-8 animate-spin text-primary mb-4" />
+              <p className="font-mono text-sm animate-pulse text-muted-foreground">Reading between the lines...</p>
+            </div>
+          )}
+
+          {!isPending && analysis && (
+            <div className="space-y-6 pb-8 animate-in fade-in duration-500">
+              <div>
+                <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Meaning</h4>
+                <p className="text-sm leading-relaxed text-foreground/90" data-testid="text-line-summary">{analysis.summary}</p>
+              </div>
+
+              {analysis.interpretation && (
+                <div>
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Interpretation</h4>
+                  <p className="text-sm leading-relaxed text-foreground/80" data-testid="text-line-interpretation">{analysis.interpretation}</p>
+                </div>
+              )}
+
+              {analysis.mood && (
+                <div>
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Mood</h4>
+                  <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-mono rounded-full" data-testid="text-line-mood">{analysis.mood}</span>
+                </div>
+              )}
+
+              {analysis.themes && analysis.themes.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Themes</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {analysis.themes.map((theme, i) => (
+                      <span key={i} className="px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono rounded-full" data-testid={`badge-line-theme-${i}`}>{theme}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {analysis.literaryDevices && analysis.literaryDevices.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3">Literary Devices</h4>
+                  <div className="space-y-4">
+                    {analysis.literaryDevices.map((device, i) => (
+                      <div key={i} className="text-sm" data-testid={`item-line-device-${i}`}>
+                        <p className="font-semibold text-primary">{device.device}</p>
+                        {device.example && <p className="italic text-muted-foreground my-1">"{device.example}"</p>}
+                        {device.explanation && <p className="text-foreground/80 leading-relaxed">{device.explanation}</p>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {!isPending && !analysis && (
+            <p className="text-sm text-muted-foreground py-16 text-center" data-testid="text-line-analysis-failed">
+              Couldn't analyze this line. Try another.
+            </p>
+          )}
+        </ScrollArea>
+      </SheetContent>
+    </Sheet>
+  );
+}
+
 function LyricsSection({ trackId, trackTitle, trackArtist }: { trackId: string, trackTitle: string, trackArtist: string }) {
   const { data: lyrics, isLoading: isLyricsLoading } = useGetLyrics(trackId, {
     query: { enabled: !!trackId, queryKey: getGetLyricsQueryKey(trackId) }
   });
 
-  const { mutate: analyzeLyrics, isPending: isAnalysisPending, data: analysis } = useAnalyzeLyrics();
+  const { language } = usePreferences();
+  const { mutate: analyzeWhole, isPending: isWholePending, data: wholeAnalysis } = useAnalyzeLyrics();
+
+  const [activeLine, setActiveLine] = useState<string | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   if (isLyricsLoading) return <Skeleton className="h-96" data-testid="skeleton-lyrics" />;
   if (!lyrics?.body) return <p className="text-muted-foreground italic" data-testid="text-no-lyrics">No lyrics available for this track.</p>;
 
+  const hasRichsync = (lyrics.richsync?.length ?? 0) > 0;
+  const lines: { text: string; startMs: number | null }[] = hasRichsync
+    ? lyrics.richsync!.map((l) => ({ text: l.text, startMs: l.startMs }))
+    : lyrics.body.split("\n").map((text) => ({ text, startMs: null }));
+
+  const openLine = (text: string) => {
+    setActiveLine(text);
+    setDrawerOpen(true);
+  };
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12" data-testid="section-lyrics">
-      <div className="bg-secondary/10 p-6 md:p-8 rounded-lg border border-border/30">
-        <h3 className="font-serif text-2xl mb-6 text-foreground">Lyrics</h3>
-        <pre className="font-sans whitespace-pre-wrap leading-relaxed text-sm md:text-base text-foreground/80" data-testid="text-lyrics-body">
-          {lyrics.body}
-        </pre>
-        {lyrics.copyright && <p className="text-xs text-muted-foreground mt-8 border-t border-border/50 pt-4" data-testid="text-lyrics-copyright">{lyrics.copyright}</p>}
+    <div className="max-w-3xl mx-auto" data-testid="section-lyrics">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h3 className="font-serif text-2xl text-foreground">Lyrics</h3>
+          <p className="text-sm text-muted-foreground mt-1 flex items-center gap-2">
+            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            {hasRichsync ? "Time-synced — tap any line to decode it" : "Tap any line to decode its meaning"}
+          </p>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          className="gap-2"
+          disabled={isWholePending}
+          onClick={() => analyzeWhole({ data: { trackId, title: trackTitle, artist: trackArtist, lyrics: lyrics.body || undefined, language } })}
+          data-testid="button-analyze-lyrics"
+        >
+          {isWholePending ? <Loader2 className="w-4 h-4 animate-spin" /> : <BookOpen className="w-4 h-4" />}
+          Analyze Full Song
+        </Button>
       </div>
-      
-      <div>
-        {!analysis && !isAnalysisPending && (
-          <div className="flex flex-col items-center justify-center p-8 bg-secondary/20 rounded-lg border border-border/50 text-center h-full min-h-[300px]">
-            <BookOpen className="w-10 h-10 text-primary mb-4" />
-            <h3 className="text-lg font-serif mb-2 text-foreground">Analyze Lyrics</h3>
-            <p className="text-sm text-muted-foreground mb-6">Decode the metaphors, themes, and meaning behind the words.</p>
-            <Button onClick={() => analyzeLyrics({ data: { trackId, title: trackTitle, artist: trackArtist, lyrics: lyrics.body || undefined } })} className="gap-2" data-testid="button-analyze-lyrics">
-              <BookOpen className="w-4 h-4" /> Start Lyric Analysis
-            </Button>
-          </div>
-        )}
 
-        {isAnalysisPending && (
-          <div className="flex flex-col items-center justify-center p-8 bg-secondary/20 rounded-lg border border-border/50 h-full min-h-[300px]" data-testid="loading-lyric-analysis">
-            <Loader2 className="w-8 h-8 animate-spin text-primary mb-4" />
-            <p className="font-mono text-sm animate-pulse text-muted-foreground">Reading between the lines...</p>
-          </div>
-        )}
-
-        {analysis && (
-          <div className="space-y-8 animate-in fade-in duration-500" data-testid="section-lyric-analysis">
-            <div>
-              <h3 className="text-xl font-serif mb-3 text-foreground">Summary</h3>
-              <p className="text-sm leading-relaxed bg-primary/5 p-4 rounded-md border-l-2 border-primary text-foreground/90" data-testid="text-analysis-summary">{analysis.summary}</p>
+      {wholeAnalysis && (
+        <div className="mb-8 p-5 bg-primary/5 rounded-lg border-l-2 border-primary animate-in fade-in duration-500" data-testid="section-whole-analysis">
+          <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Song Summary</h4>
+          <p className="text-sm leading-relaxed text-foreground/90 mb-4" data-testid="text-whole-summary">{wholeAnalysis.summary}</p>
+          {wholeAnalysis.themes && wholeAnalysis.themes.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {wholeAnalysis.themes.map((theme, i) => (
+                <span key={i} className="px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono rounded-full" data-testid={`badge-whole-theme-${i}`}>{theme}</span>
+              ))}
             </div>
-            
-            {analysis.themes && analysis.themes.length > 0 && (
-              <div>
-                <h3 className="text-lg font-serif mb-3 text-foreground">Key Themes</h3>
-                <div className="flex flex-wrap gap-2">
-                  {analysis.themes.map((theme, i) => (
-                    <span key={i} className="px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono rounded-full" data-testid={`badge-theme-${i}`}>{theme}</span>
-                  ))}
-                </div>
-              </div>
-            )}
+          )}
+        </div>
+      )}
 
-            {analysis.literaryDevices && analysis.literaryDevices.length > 0 && (
-              <div>
-                <h3 className="text-lg font-serif mb-3 text-foreground">Literary Devices</h3>
-                <div className="space-y-4">
-                  {analysis.literaryDevices.map((device, i) => (
-                    <div key={i} className="text-sm" data-testid={`item-device-${i}`}>
-                      <p className="font-semibold text-primary">{device.device}</p>
-                      <p className="italic text-muted-foreground my-1">"{device.example}"</p>
-                      {device.explanation && <p className="text-foreground/80 leading-relaxed">{device.explanation}</p>}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+      <div className="bg-secondary/10 p-4 md:p-6 rounded-lg border border-border/30">
+        <ol className="space-y-0.5" data-testid="list-lyric-lines">
+          {lines.map((line, i) => {
+            const trimmed = line.text.trim();
+            if (trimmed.length === 0) return <li key={i} className="h-3" aria-hidden="true" />;
+            return (
+              <li key={i}>
+                <button
+                  type="button"
+                  onClick={() => openLine(trimmed)}
+                  className="group w-full text-left flex items-baseline gap-3 rounded-md px-3 py-1.5 hover-elevate transition-colors"
+                  data-testid={`button-lyric-line-${i}`}
+                >
+                  {line.startMs !== null && (
+                    <span className="font-mono text-[10px] text-muted-foreground/60 tabular-nums shrink-0 flex items-center gap-1 pt-0.5" data-testid={`text-lyric-time-${i}`}>
+                      <Clock3 className="w-2.5 h-2.5" />{formatTimestamp(line.startMs)}
+                    </span>
+                  )}
+                  <span className="font-sans leading-relaxed text-sm md:text-base text-foreground/80 group-hover:text-foreground transition-colors">
+                    {trimmed}
+                  </span>
+                  <Sparkles className="w-3.5 h-3.5 text-primary opacity-0 group-hover:opacity-100 transition-opacity ml-auto shrink-0 self-center" />
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        {lyrics.copyright && <p className="text-xs text-muted-foreground mt-6 border-t border-border/50 pt-4" data-testid="text-lyrics-copyright">{lyrics.copyright}</p>}
+        {lyrics.provider && <p className="text-[10px] font-mono text-muted-foreground/60 mt-2" data-testid="text-lyrics-provider">Lyrics via {lyrics.provider}</p>}
       </div>
+
+      <LineAnalysisDrawer
+        trackTitle={trackTitle}
+        trackArtist={trackArtist}
+        fullLyrics={lyrics.body || ""}
+        activeLine={activeLine}
+        open={drawerOpen}
+        onOpenChange={setDrawerOpen}
+      />
     </div>
   );
 }

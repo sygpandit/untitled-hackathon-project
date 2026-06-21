@@ -7,11 +7,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { useSearchTracks, getSearchTracksQueryKey, useGetCharts, getGetChartsQueryKey, useGetHistoryToday, getGetHistoryTodayQueryKey } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { PreferencesSelector } from "@/components/preferences-selector";
+import { usePreferences } from "@/hooks/use-preferences";
 
 export default function Home() {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [, setLocation] = useLocation();
+  const { region } = usePreferences();
 
   // Debounce search
   React.useEffect(() => {
@@ -22,20 +25,20 @@ export default function Home() {
   }, [query]);
 
   const { data: searchResults, isLoading: isSearchLoading } = useSearchTracks(
-    { q: debouncedQuery, limit: 10 },
+    { q: debouncedQuery, limit: 10, country: region },
     {
       query: {
         enabled: debouncedQuery.length > 0,
-        queryKey: getSearchTracksQueryKey({ q: debouncedQuery, limit: 10 }),
+        queryKey: getSearchTracksQueryKey({ q: debouncedQuery, limit: 10, country: region }),
       },
     }
   );
 
   const { data: charts, isLoading: isChartsLoading } = useGetCharts(
-    {},
+    { country: region },
     {
       query: {
-        queryKey: getGetChartsQueryKey({}),
+        queryKey: getGetChartsQueryKey({ country: region }),
       },
     }
   );
@@ -65,6 +68,9 @@ export default function Home() {
               placeholder="Search artists, tracks, or cultural moments..."
               className="pl-9 bg-muted/50 border-transparent focus-visible:bg-background font-mono text-sm"
             />
+          </div>
+          <div className="ml-4 hidden sm:block">
+            <PreferencesSelector />
           </div>
         </div>
       </header>

@@ -1,4 +1,5 @@
 import { Router, type IRouter } from "express";
+import { createHash } from "node:crypto";
 import {
   CreateDeepDiveBody,
   CreateDeepDiveResponse,
@@ -14,8 +15,11 @@ import {
 
 const router: IRouter = Router();
 
-function slug(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 80);
+function hashKey(...parts: string[]): string {
+  return createHash("sha256")
+    .update(parts.map((p) => p.normalize("NFC").toLowerCase()).join("\u0000"))
+    .digest("hex")
+    .slice(0, 32);
 }
 
 async function forwardToN8n(payload: unknown, log: { warn: Function }) {
@@ -42,11 +46,11 @@ router.post("/deep-dive", async (req, res): Promise<void> => {
     res.status(503).json({ error: "Deep-dive analysis is not configured" });
     return;
   }
-  const { title, artist, album, releaseDate, trackId } = parsed.data;
-  const key = `deepdive:${slug(title)}:${slug(artist)}`;
+  const { title, artist, album, releaseDate, trackId, language } = parsed.data;
+  const key = `deepdive:v2:${hashKey(language ?? "default", title, artist)}`;
   try {
     const result = await cached(key, 2592000, () =>
-      generateDeepDive({ title, artist, album, releaseDate }),
+      generateDeepDive({ title, artist, album, releaseDate, language }),
     );
     void forwardToN8n(
       { type: "deep-dive", trackId, title, artist, result },
@@ -69,11 +73,16 @@ router.post("/lyrics-analysis", async (req, res): Promise<void> => {
     res.status(503).json({ error: "Lyric analysis is not configured" });
     return;
   }
-  const { title, artist, lyrics } = parsed.data;
-  const key = `lyranalysis:${slug(title)}:${slug(artist)}`;
+  const { title, artist, lyrics, line, language } = parsed.data;
+  const key = `lyranalysis:v2:${hashKey(
+    language ?? "default",
+    title,
+    artist,
+    line ?? "full",
+  )}`;
   try {
     const result = await cached(key, 2592000, () =>
-      analyzeLyrics({ title, artist, lyrics }),
+      analyzeLyrics({ title, artist, lyrics, line, language }),
     );
     res.json(AnalyzeLyricsResponse.parse(result));
   } catch (err) {

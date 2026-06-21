@@ -12,4 +12,6 @@ export interface DeepDiveInput {
   artist: string;
   album?: string;
   releaseDate?: string;
+  /** Preferred output language (e.g. English, Spanish). */
+  language?: string;
 }

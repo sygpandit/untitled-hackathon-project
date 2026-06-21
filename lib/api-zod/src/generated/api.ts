@@ -22,7 +22,8 @@ export const HealthCheckResponse = zod.object({
  */
 export const SearchTracksQueryParams = zod.object({
   "q": zod.coerce.string(),
-  "limit": zod.coerce.number().optional()
+  "limit": zod.coerce.number().optional(),
+  "country": zod.coerce.string().optional().describe('ISO 3166-1 alpha-2 storefront\/region code (e.g. US, GB).')
 })
 
 export const SearchTracksResponseItem = zod.object({
@@ -43,7 +44,8 @@ export const SearchTracksResponse = zod.array(SearchTracksResponseItem)
  * @summary Trending tracks chart
  */
 export const GetChartsQueryParams = zod.object({
-  "genre": zod.coerce.string().optional()
+  "genre": zod.coerce.string().optional(),
+  "country": zod.coerce.string().optional().describe('ISO 3166-1 alpha-2 storefront\/region code (e.g. US, GB).')
 })
 
 export const GetChartsResponseItem = zod.object({
@@ -192,7 +194,8 @@ export const CreateDeepDiveBody = zod.object({
   "title": zod.string(),
   "artist": zod.string(),
   "album": zod.string().optional(),
-  "releaseDate": zod.string().optional()
+  "releaseDate": zod.string().optional(),
+  "language": zod.string().optional().describe('Preferred output language (e.g. English, Spanish).')
 })
 
 export const CreateDeepDiveResponse = zod.object({
@@ -220,7 +223,9 @@ export const AnalyzeLyricsBody = zod.object({
   "trackId": zod.string().optional(),
   "title": zod.string(),
   "artist": zod.string(),
-  "lyrics": zod.string().optional()
+  "lyrics": zod.string().optional(),
+  "line": zod.string().optional().describe('A single lyric line to interpret in the context of the song.'),
+  "language": zod.string().optional().describe('Preferred output language (e.g. English, Spanish).')
 })
 
 export const AnalyzeLyricsResponse = zod.object({

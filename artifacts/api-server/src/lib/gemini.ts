@@ -92,6 +92,7 @@ export interface DeepDiveRequest {
   artist: string;
   album?: string;
   releaseDate?: string;
+  language?: string;
 }
 
 export async function generateDeepDive(req: DeepDiveRequest): Promise<unknown> {
@@ -114,7 +115,8 @@ export async function generateDeepDive(req: DeepDiveRequest): Promise<unknown> {
     `- legacy: its enduring influence and how it is remembered today.\n` +
     `- funFacts: 4-6 genuinely interesting, specific facts (avoid inventing precise numbers you are unsure of).\n` +
     `- keyPeople: the important people behind it (writers, producers, performers, engineers) with their roles.\n` +
-    `- timeline: 4-6 milestone moments, each with a year (string) and a short event description.`;
+    `- timeline: 4-6 milestone moments, each with a year (string) and a short event description.` +
+    languageInstruction(req.language);
 
   return generateJson(prompt, deepDiveSchema);
 }
@@ -146,11 +148,38 @@ export interface LyricsAnalysisRequest {
   title: string;
   artist: string;
   lyrics?: string;
+  line?: string;
+  language?: string;
+}
+
+function languageInstruction(language?: string): string {
+  const lang = (language ?? "").trim();
+  if (!lang || /^en(glish)?$/i.test(lang)) return "";
+  return `\n\nWrite ALL output text in ${lang}.`;
 }
 
 export async function analyzeLyrics(
   req: LyricsAnalysisRequest,
 ): Promise<unknown> {
+  const langInstr = languageInstruction(req.language);
+
+  if (req.line && req.line.trim().length > 0) {
+    const context = req.lyrics
+      ? `For context, here are the surrounding lyrics:\n"""\n${req.lyrics.slice(0, 6000)}\n"""`
+      : `Rely on your knowledge of the song for context.`;
+    const prompt =
+      `In the song "${req.title}" by ${req.artist}, interpret this specific lyric line:\n\n` +
+      `"${req.line.trim()}"\n\n${context}\n\n` +
+      `Provide:\n` +
+      `- summary: what this line is saying in plain terms.\n` +
+      `- interpretation: the deeper meaning, subtext, and how it fits the song's narrative.\n` +
+      `- mood: the emotional tone of this line in a few words.\n` +
+      `- themes: 2-4 themes this line touches on.\n` +
+      `- literaryDevices: any devices in this line (metaphor, imagery, wordplay, etc.), each with the relevant phrase and an explanation. Use an empty array if none.` +
+      langInstr;
+    return generateJson(prompt, lyricsAnalysisSchema);
+  }
+
   const lyricsBlock = req.lyrics
     ? `Here are the lyrics (or an excerpt):\n"""\n${req.lyrics.slice(0, 6000)}\n"""`
     : `The full lyrics are not provided; rely on your knowledge of the song.`;
@@ -162,7 +191,8 @@ export async function analyzeLyrics(
     `- interpretation: a thoughtful interpretation of meaning and subtext.\n` +
     `- mood: the dominant emotional mood in a few words.\n` +
     `- themes: 3-6 central themes.\n` +
-    `- literaryDevices: notable devices (metaphor, imagery, repetition, etc.), each with a short example line and an explanation.`;
+    `- literaryDevices: notable devices (metaphor, imagery, repetition, etc.), each with a short example line and an explanation.` +
+    langInstr;
 
   return generateJson(prompt, lyricsAnalysisSchema);
 }

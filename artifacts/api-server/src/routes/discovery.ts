@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import {
   SearchTracksQueryParams,
   SearchTracksResponse,
+  GetChartsQueryParams,
   GetChartsResponse,
   GetHistoryTodayResponse,
 } from "@workspace/api-zod";
@@ -17,20 +18,24 @@ router.get("/search", async (req, res): Promise<void> => {
     res.status(400).json({ error: parsed.error.message });
     return;
   }
-  const { q, limit } = parsed.data;
+  const { q, limit, country } = parsed.data;
   if (typeof q !== "string" || q.trim().length === 0) {
     res.json(SearchTracksResponse.parse([]));
     return;
   }
-  const cacheKey = `search:${q.toLowerCase()}:${limit ?? 25}`;
+  const cc = (country ?? "US").toString().toUpperCase();
+  const cacheKey = `search:${cc}:${q.toLowerCase()}:${limit ?? 25}`;
   const results = await cached(cacheKey, 3600, () =>
-    searchTracks(q, limit ?? 25),
+    searchTracks(q, limit ?? 25, cc),
   );
   res.json(SearchTracksResponse.parse(results));
 });
 
-router.get("/charts", async (_req, res): Promise<void> => {
-  const results = await cached("charts:us", 3600, () => chartTracks());
+router.get("/charts", async (req, res): Promise<void> => {
+  const parsed = GetChartsQueryParams.safeParse(req.query);
+  const country = parsed.success ? parsed.data.country : undefined;
+  const cc = (country ?? "US").toString().toUpperCase();
+  const results = await cached(`charts:${cc}`, 3600, () => chartTracks(cc));
   res.json(GetChartsResponse.parse(results));
 });
 

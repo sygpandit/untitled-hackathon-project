@@ -157,6 +157,8 @@ export interface DeepDiveInput {
   artist: string;
   album?: string;
   releaseDate?: string;
+  /** Preferred output language (e.g. English, Spanish). */
+  language?: string;
 }
 
 export interface TimelineEntry {
@@ -180,6 +182,10 @@ export interface LyricsAnalysisInput {
   title: string;
   artist: string;
   lyrics?: string;
+  /** A single lyric line to interpret in the context of the song. */
+  line?: string;
+  /** Preferred output language (e.g. English, Spanish). */
+  language?: string;
 }
 
 export interface LiteraryDevice {
@@ -243,10 +249,18 @@ export interface EventItem {
 export type SearchTracksParams = {
 q: string;
 limit?: number;
+/**
+ * ISO 3166-1 alpha-2 storefront/region code (e.g. US, GB).
+ */
+country?: string;
 };
 
 export type GetChartsParams = {
 genre?: string;
+/**
+ * ISO 3166-1 alpha-2 storefront/region code (e.g. US, GB).
+ */
+country?: string;
 };
 
 export type GetEventsParams = {
