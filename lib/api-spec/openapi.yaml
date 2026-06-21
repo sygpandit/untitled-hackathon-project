@@ -20,6 +20,8 @@ tags:
     description: Stem separation and text-to-speech
   - name: events
     description: Live events
+  - name: favorites
+    description: Saved tracks ("My Digs")
 paths:
   /healthz:
     get:
@@ -336,6 +338,63 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/EventItem"
+
+  /favorites:
+    get:
+      operationId: listFavorites
+      tags: [favorites]
+      summary: List saved tracks
+      responses:
+        "200":
+          description: Saved tracks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Favorite"
+    post:
+      operationId: addFavorite
+      tags: [favorites]
+      summary: Save a track
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FavoriteInput"
+      responses:
+        "200":
+          description: Saved track
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Favorite"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /favorites/{trackId}:
+    delete:
+      operationId: removeFavorite
+      tags: [favorites]
+      summary: Remove a saved track
+      parameters:
+        - name: trackId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FavoriteStatus"
 
 components:
   schemas:
@@ -708,6 +767,45 @@ components:
           type: string
         contentType:
           type: string
+
+    Favorite:
+      type: object
+      required: [trackId, title, artist]
+      properties:
+        trackId:
+          type: string
+        title:
+          type: string
+        artist:
+          type: string
+        album:
+          type: ["string", "null"]
+        artworkUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: ["string", "null"]
+
+    FavoriteInput:
+      type: object
+      required: [trackId, title, artist]
+      properties:
+        trackId:
+          type: string
+        title:
+          type: string
+        artist:
+          type: string
+        album:
+          type: ["string", "null"]
+        artworkUrl:
+          type: ["string", "null"]
+
+    FavoriteStatus:
+      type: object
+      required: [removed]
+      properties:
+        removed:
+          type: boolean
 
     EventItem:
       type: object

@@ -6,6 +6,7 @@ import { PreferencesProvider } from "@/hooks/use-preferences";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import TrackDeepDive from "@/pages/track";
+import MyDigs from "@/pages/my-digs";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,6 +21,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/my-digs" component={MyDigs} />
       <Route path="/track/:id" component={TrackDeepDive} />
       <Route component={NotFound} />
     </Switch>

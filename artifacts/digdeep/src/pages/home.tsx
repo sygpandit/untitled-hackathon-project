@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, Disc3, Clock, TrendingUp, Music2 } from "lucide-react";
+import { Search, Disc3, Clock, TrendingUp, Music2, Heart } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -69,8 +69,15 @@ export default function Home() {
               className="pl-9 bg-muted/50 border-transparent focus-visible:bg-background font-mono text-sm"
             />
           </div>
-          <div className="ml-4 hidden sm:block">
-            <PreferencesSelector />
+          <div className="ml-4 flex items-center gap-2">
+            <Link href="/my-digs" data-testid="link-my-digs">
+              <Button variant="ghost" size="sm" className="gap-2 font-mono text-sm">
+                <Heart className="w-4 h-4" /> <span className="hidden sm:inline">My Digs</span>
+              </Button>
+            </Link>
+            <div className="hidden sm:block">
+              <PreferencesSelector />
+            </div>
           </div>
         </div>
       </header>

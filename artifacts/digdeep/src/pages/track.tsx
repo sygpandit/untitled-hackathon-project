@@ -19,8 +19,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { PreferencesSelector } from "@/components/preferences-selector";
+import { FavoriteButton } from "@/components/favorite-button";
 import { usePreferences } from "@/hooks/use-preferences";
-import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3 } from "lucide-react";
+import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3, Heart } from "lucide-react";
 import { SiSpotify, SiTiktok, SiYoutube, SiShazam, SiApple } from "react-icons/si";
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
 
@@ -496,9 +497,14 @@ export default function TrackDeepDive() {
         )}
         
         <div className="container mx-auto px-4 py-8 md:py-16 relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary mb-8 md:mb-12 transition-colors" data-testid="link-back-search">
-            <ArrowLeft className="w-4 h-4" /> Back to Crates
-          </Link>
+          <div className="flex items-center justify-between mb-8 md:mb-12">
+            <Link href="/" className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors" data-testid="link-back-search">
+              <ArrowLeft className="w-4 h-4" /> Back to Crates
+            </Link>
+            <Link href="/my-digs" className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors" data-testid="link-my-digs">
+              <Heart className="w-4 h-4" /> My Digs
+            </Link>
+          </div>
           
           <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
             <div className="w-full max-w-[280px] md:w-80 aspect-square shrink-0 rounded-sm overflow-hidden shadow-2xl bg-secondary relative group mx-auto md:mx-0">
@@ -513,6 +519,10 @@ export default function TrackDeepDive() {
               <div className="space-y-2">
                 <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight leading-none text-foreground balance-text" data-testid="text-track-title">{track.title}</h1>
                 <p className="text-2xl md:text-3xl text-muted-foreground font-serif italic" data-testid="text-track-artist">{track.artist}</p>
+              </div>
+
+              <div className="flex justify-center md:justify-start">
+                <FavoriteButton track={track} />
               </div>
               
               <div className="flex flex-wrap gap-4 text-sm font-mono text-muted-foreground justify-center md:justify-start pt-4">

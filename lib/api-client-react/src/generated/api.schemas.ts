@@ -231,6 +231,32 @@ export interface TtsResult {
   contentType?: string;
 }
 
+export interface Favorite {
+  trackId: string;
+  title: string;
+  artist: string;
+  /** @nullable */
+  album?: string | null;
+  /** @nullable */
+  artworkUrl?: string | null;
+  /** @nullable */
+  createdAt?: string | null;
+}
+
+export interface FavoriteInput {
+  trackId: string;
+  title: string;
+  artist: string;
+  /** @nullable */
+  album?: string | null;
+  /** @nullable */
+  artworkUrl?: string | null;
+}
+
+export interface FavoriteStatus {
+  removed: boolean;
+}
+
 export interface EventItem {
   id: string;
   name: string;

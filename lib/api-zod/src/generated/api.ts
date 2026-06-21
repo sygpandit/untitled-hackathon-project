@@ -293,3 +293,50 @@ export const GetEventsResponseItem = zod.object({
 export const GetEventsResponse = zod.array(GetEventsResponseItem)
 
 
+/**
+ * @summary List saved tracks
+ */
+export const ListFavoritesResponseItem = zod.object({
+  "trackId": zod.string(),
+  "title": zod.string(),
+  "artist": zod.string(),
+  "album": zod.string().nullish(),
+  "artworkUrl": zod.string().nullish(),
+  "createdAt": zod.string().nullish()
+})
+export const ListFavoritesResponse = zod.array(ListFavoritesResponseItem)
+
+
+/**
+ * @summary Save a track
+ */
+export const AddFavoriteBody = zod.object({
+  "trackId": zod.string(),
+  "title": zod.string(),
+  "artist": zod.string(),
+  "album": zod.string().nullish(),
+  "artworkUrl": zod.string().nullish()
+})
+
+export const AddFavoriteResponse = zod.object({
+  "trackId": zod.string(),
+  "title": zod.string(),
+  "artist": zod.string(),
+  "album": zod.string().nullish(),
+  "artworkUrl": zod.string().nullish(),
+  "createdAt": zod.string().nullish()
+})
+
+
+/**
+ * @summary Remove a saved track
+ */
+export const RemoveFavoriteParams = zod.object({
+  "trackId": zod.coerce.string()
+})
+
+export const RemoveFavoriteResponse = zod.object({
+  "removed": zod.boolean()
+})
+
+
