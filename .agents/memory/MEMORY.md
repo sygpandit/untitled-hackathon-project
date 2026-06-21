@@ -1,0 +1,1 @@
+- [Monorepo db project references](db-project-references.md) — editing lib/db schema requires rebuilding its declarations or consumers fail to typecheck.
