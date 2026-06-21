@@ -10,6 +10,13 @@ const HISTORIAN_PERSONA =
   "about. When uncertain, you speak in qualified, historically-grounded terms " +
   "rather than fabricating precise figures. Your prose is vivid but never purple.";
 
+const SIMPLE_EXPLAINER_PERSONA =
+  "You are a friendly music explainer. Your job is to make lyrics easy to " +
+  "understand for anyone, even if they are not native English speakers. Use " +
+  "simple, everyday words. Keep sentences short. Avoid jargon. Be warm and " +
+  "conversational, like a friend explaining a song over coffee. When you use " +
+  "a slightly harder word, explain it simply. Keep it to 1-2 short paragraphs.";
+
 export function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -25,16 +32,17 @@ export function isGeminiConfigured(): boolean {
 async function generateJson<T>(
   prompt: string,
   responseSchema: object,
+  systemInstruction: string = HISTORIAN_PERSONA,
 ): Promise<T> {
   const ai = getGeminiClient();
   const response = await ai.models.generateContent({
     model: MODEL,
     contents: prompt,
     config: {
-      systemInstruction: HISTORIAN_PERSONA,
+      systemInstruction,
       responseMimeType: "application/json",
       responseSchema,
-      temperature: 0.8,
+      temperature: 0.7,
     },
   });
   const text = response.text;
@@ -168,16 +176,16 @@ export async function analyzeLyrics(
       ? `For context, here are the surrounding lyrics:\n"""\n${req.lyrics.slice(0, 6000)}\n"""`
       : `Rely on your knowledge of the song for context.`;
     const prompt =
-      `In the song "${req.title}" by ${req.artist}, interpret this specific lyric line:\n\n` +
+      `Explain this line from "${req.title}" by ${req.artist} in simple, everyday English:\n\n` +
       `"${req.line.trim()}"\n\n${context}\n\n` +
       `Provide:\n` +
-      `- summary: what this line is saying in plain terms.\n` +
-      `- interpretation: the deeper meaning, subtext, and how it fits the song's narrative.\n` +
-      `- mood: the emotional tone of this line in a few words.\n` +
-      `- themes: 2-4 themes this line touches on.\n` +
-      `- literaryDevices: any devices in this line (metaphor, imagery, wordplay, etc.), each with the relevant phrase and an explanation. Use an empty array if none.` +
+      `- summary: what this line means in plain words, like a friend explaining it over coffee.\n` +
+      `- interpretation: the deeper meaning and why the singer says this, but keep it simple.\n` +
+      `- mood: the feeling of this line in a few simple words.\n` +
+      `- themes: 2-4 themes this line touches on, described simply.\n` +
+      `- literaryDevices: any simple word tricks (like comparing things, painting a picture, etc.), each with a quick explanation. Use an empty array if none.` +
       langInstr;
-    return generateJson(prompt, lyricsAnalysisSchema);
+    return generateJson(prompt, lyricsAnalysisSchema, SIMPLE_EXPLAINER_PERSONA);
   }
 
   const lyricsBlock = req.lyrics
@@ -185,16 +193,16 @@ export async function analyzeLyrics(
     : `The full lyrics are not provided; rely on your knowledge of the song.`;
 
   const prompt =
-    `Analyze the lyrics of "${req.title}" by ${req.artist}.\n\n${lyricsBlock}\n\n` +
+    `Explain the lyrics of "${req.title}" by ${req.artist} in simple, everyday English.\n\n${lyricsBlock}\n\n` +
     `Provide:\n` +
-    `- summary: a concise summary of what the lyrics are about.\n` +
-    `- interpretation: a thoughtful interpretation of meaning and subtext.\n` +
-    `- mood: the dominant emotional mood in a few words.\n` +
-    `- themes: 3-6 central themes.\n` +
-    `- literaryDevices: notable devices (metaphor, imagery, repetition, etc.), each with a short example line and an explanation.` +
+    `- summary: what the song is about in plain words.\n` +
+    `- interpretation: the deeper meaning, but keep it simple and easy to follow.\n` +
+    `- mood: the feeling of the song in a few simple words.\n` +
+    `- themes: 3-6 central themes, described simply.\n` +
+    `- literaryDevices: any simple word tricks (like comparing things, painting a picture, etc.), each with a quick explanation.` +
     langInstr;
 
-  return generateJson(prompt, lyricsAnalysisSchema);
+  return generateJson(prompt, lyricsAnalysisSchema, SIMPLE_EXPLAINER_PERSONA);
 }
 
 export async function* streamLyricInterpretation(
@@ -208,24 +216,23 @@ export async function* streamLyricInterpretation(
     : `Rely on your knowledge of the song for context.`;
 
   const prompt = line
-    ? `In the song "${req.title}" by ${req.artist}, give a vivid, flowing interpretation ` +
-      `of this specific lyric line:\n\n"${line}"\n\n${context}\n\n` +
-      `First say plainly what the line means, then unpack the deeper meaning, subtext, ` +
-      `imagery, and how it fits the song's narrative and emotional arc. ` +
-      `Write 2-4 short paragraphs of engaging prose. ` +
-      `Do not use headings, bullet points, lists, or JSON.` +
+    ? `Explain this line from "${req.title}" by ${req.artist} in very simple, everyday English:\n\n"${line}"\n\n${context}\n\n` +
+      `Tell the user what the line means in plain words, like a friend explaining a song over coffee. ` +
+      `Use short sentences. Avoid fancy words. If you use a slightly harder word, explain it simply. ` +
+      `Focus on what the singer is feeling and why they say this line. ` +
+      `Write 1-2 short paragraphs only. No headings, bullet points, lists, or JSON.` +
       langInstr
-    : `Give a vivid, flowing interpretation of the lyrics of "${req.title}" by ${req.artist}.\n\n` +
+    : `Explain the lyrics of "${req.title}" by ${req.artist} in very simple, everyday English.\n\n` +
       `${context}\n\n` +
-      `Cover what the song is about, its central themes, mood, and subtext, and what makes ` +
-      `the writing memorable. Write 3-5 short paragraphs of engaging prose. ` +
-      `Do not use headings, bullet points, lists, or JSON.` +
+      `Tell the user what the song is about and how it makes you feel, like a friend explaining a song over coffee. ` +
+      `Use short sentences. Avoid fancy words. Keep it to 2-3 short paragraphs. ` +
+      `No headings, bullet points, lists, or JSON.` +
       langInstr;
 
   const stream = await ai.models.generateContentStream({
     model: MODEL,
     contents: prompt,
-    config: { systemInstruction: HISTORIAN_PERSONA, temperature: 0.8 },
+    config: { systemInstruction: SIMPLE_EXPLAINER_PERSONA, temperature: 0.7 },
   });
 
   for await (const chunk of stream) {
