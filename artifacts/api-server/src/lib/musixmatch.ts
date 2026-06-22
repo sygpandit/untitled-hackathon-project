@@ -138,6 +138,85 @@ export async function getRichsync(
   }
 }
 
+export interface LyricsTheme {
+  theme: string;
+  quotes: string[];
+}
+
+export interface NormalizedLyricsIntel {
+  meaning: string | null;
+  themes: LyricsTheme[];
+  moods: string[];
+  rating: string | null;
+  ratingDescriptor: string | null;
+  religions: string[];
+}
+
+interface MxmAnalysisBody {
+  message: {
+    header: MxmHeader;
+    body: {
+      analysis?: {
+        themes?: {
+          main_themes?: { theme?: string; quotes?: string[] }[];
+        };
+        meaning?: {
+          explanation?: string;
+        };
+        moods?: {
+          main_moods?: string[];
+        };
+        rating?: {
+          audience?: string;
+          descriptor?: string;
+        };
+        religion?: {
+          referenced_religions?: string[];
+          has_references?: boolean;
+        };
+      };
+    };
+  };
+}
+
+export async function getLyricsAnalysis(
+  title: string,
+  artist: string,
+): Promise<NormalizedLyricsIntel | null> {
+  const apikey = key();
+  if (!apikey) return null;
+  try {
+    const commontrackId = await getCommonTrackId(title, artist, apikey);
+    if (!commontrackId) return null;
+    const url =
+      `${BASE}/track.lyrics.analysis.get?commontrack_id=${commontrackId}` +
+      `&apikey=${apikey}`;
+    const data = await fetchJson<MxmAnalysisBody>(url);
+    if (data.message.header.status_code !== 200) return null;
+    const analysis = data.message.body.analysis;
+    if (!analysis) return null;
+    return {
+      meaning: analysis.meaning?.explanation ?? null,
+      themes: (analysis.themes?.main_themes ?? [])
+        .filter((t) => t.theme)
+        .map((t) => ({
+          theme: t.theme!,
+          quotes: t.quotes ?? [],
+        })),
+      moods: analysis.moods?.main_moods ?? [],
+      rating: analysis.rating?.audience ?? null,
+      ratingDescriptor: analysis.rating?.descriptor ?? null,
+      religions:
+        analysis.religion?.has_references &&
+        analysis.religion.referenced_religions?.length
+          ? analysis.religion.referenced_religions
+          : [],
+    };
+  } catch {
+    return null;
+  }
+}
+
 export interface NormalizedCredits {
   people: { name: string; role: string }[];
   labels: string[];

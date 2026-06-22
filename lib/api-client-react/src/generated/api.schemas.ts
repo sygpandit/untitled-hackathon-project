@@ -142,6 +142,24 @@ export interface AudioAnalysis {
   instruments?: string[];
 }
 
+export interface LyricsTheme {
+  theme: string;
+  quotes: string[];
+}
+
+export interface LyricsIntel {
+  trackId: string;
+  /** @nullable */
+  meaning?: string | null;
+  themes: LyricsTheme[];
+  moods: string[];
+  /** @nullable */
+  rating?: string | null;
+  /** @nullable */
+  ratingDescriptor?: string | null;
+  religions: string[];
+}
+
 export interface VibeCheckRecommendation {
   title: string;
   artist: string;

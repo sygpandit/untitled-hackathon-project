@@ -36,6 +36,7 @@ import type {
   Lyrics,
   LyricsAnalysis,
   LyricsAnalysisInput,
+  LyricsIntel,
   SearchTracksParams,
   StemsInput,
   StemsResult,
@@ -755,6 +756,83 @@ export function useGetAudioAnalysis<TData = Awaited<ReturnType<typeof getAudioAn
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetAudioAnalysisQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetLyricsIntelUrl = (id: string,) => {
+
+
+
+
+  return `/api/track/${id}/lyrics-intel`
+}
+
+/**
+ * @summary Musixmatch lyric intelligence — themes, meaning, moods, rating
+ */
+export const getLyricsIntel = async (id: string, options?: RequestInit): Promise<LyricsIntel> => {
+
+  return customFetch<LyricsIntel>(getGetLyricsIntelUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLyricsIntelQueryKey = (id: string,) => {
+    return [
+    `/api/track/${id}/lyrics-intel`
+    ] as const;
+    }
+
+
+export const getGetLyricsIntelQueryOptions = <TData = Awaited<ReturnType<typeof getLyricsIntel>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLyricsIntel>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLyricsIntelQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLyricsIntel>>> = ({ signal }) => getLyricsIntel(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLyricsIntel>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLyricsIntelQueryResult = NonNullable<Awaited<ReturnType<typeof getLyricsIntel>>>
+export type GetLyricsIntelQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Musixmatch lyric intelligence — themes, meaning, moods, rating
+ */
+
+export function useGetLyricsIntel<TData = Awaited<ReturnType<typeof getLyricsIntel>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLyricsIntel>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLyricsIntelQueryOptions(id,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

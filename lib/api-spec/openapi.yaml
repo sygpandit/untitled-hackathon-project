@@ -218,6 +218,25 @@ paths:
               schema:
                 $ref: "#/components/schemas/AudioAnalysis"
 
+  /track/{id}/lyrics-intel:
+    get:
+      operationId: getLyricsIntel
+      tags: [track]
+      summary: Musixmatch lyric intelligence — themes, meaning, moods, rating
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lyrics intelligence
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LyricsIntel"
+
   /track/{id}/vibe-check:
     get:
       operationId: getVibeCheck
@@ -616,6 +635,42 @@ components:
           items:
             type: string
         instruments:
+          type: array
+          items:
+            type: string
+
+    LyricsTheme:
+      type: object
+      required: [theme, quotes]
+      properties:
+        theme:
+          type: string
+        quotes:
+          type: array
+          items:
+            type: string
+
+    LyricsIntel:
+      type: object
+      required: [trackId, themes, moods, religions]
+      properties:
+        trackId:
+          type: string
+        meaning:
+          type: ["string", "null"]
+        themes:
+          type: array
+          items:
+            $ref: "#/components/schemas/LyricsTheme"
+        moods:
+          type: array
+          items:
+            type: string
+        rating:
+          type: ["string", "null"]
+        ratingDescriptor:
+          type: ["string", "null"]
+        religions:
           type: array
           items:
             type: string

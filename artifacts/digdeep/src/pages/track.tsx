@@ -8,6 +8,7 @@ import {
   useGetLyrics, getGetLyricsQueryKey,
   useGetEvents, getGetEventsQueryKey,
   useGetVibeCheck, getGetVibeCheckQueryKey,
+  useGetLyricsIntel, getGetLyricsIntelQueryKey,
   useCreateDeepDive,
   useAnalyzeLyrics,
   useSeparateStems,
@@ -22,9 +23,87 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { PreferencesSelector } from "@/components/preferences-selector";
 import { FavoriteButton } from "@/components/favorite-button";
 import { usePreferences } from "@/hooks/use-preferences";
-import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3, Heart, Zap, Music2 } from "lucide-react";
+import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3, Heart, Zap, Music2, Quote, Brain, Star } from "lucide-react";
 import { SiSpotify, SiTiktok, SiYoutube, SiShazam, SiApple } from "react-icons/si";
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
+
+function LyricsIntelSection({ trackId }: { trackId: string }) {
+  const { data: intel, isLoading } = useGetLyricsIntel(trackId, {
+    query: { enabled: !!trackId, queryKey: getGetLyricsIntelQueryKey(trackId) }
+  });
+
+  if (isLoading) {
+    return (
+      <div className="space-y-4 animate-pulse" data-testid="loading-lyrics-intel">
+        <Skeleton className="h-5 w-32 rounded-full" />
+        <Skeleton className="h-24 w-full rounded-lg" />
+        <div className="grid grid-cols-2 gap-3">
+          <Skeleton className="h-32 rounded-lg" />
+          <Skeleton className="h-32 rounded-lg" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!intel || (!intel.meaning && intel.themes.length === 0 && intel.moods.length === 0)) {
+    return null;
+  }
+
+  return (
+    <div className="space-y-6 pb-8 border-b border-border/40 mb-8" data-testid="section-lyrics-intel">
+      <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground uppercase tracking-wider">
+        <Brain className="w-3.5 h-3.5" />
+        <span>Lyric Intelligence · Musixmatch</span>
+        {intel.rating && (
+          <span className="ml-auto px-2 py-0.5 rounded border border-border text-foreground font-semibold text-xs normal-case">{intel.rating}</span>
+        )}
+      </div>
+
+      {intel.meaning && (
+        <div className="bg-secondary/20 border border-border/50 rounded-lg p-5" data-testid="card-lyrics-meaning">
+          <p className="text-sm leading-relaxed text-foreground/85 italic">"{intel.meaning}"</p>
+        </div>
+      )}
+
+      {intel.moods.length > 0 && (
+        <div className="flex flex-wrap gap-2" data-testid="section-intel-moods">
+          {intel.moods.map(m => (
+            <span key={m} className="px-3 py-1 rounded-full text-xs font-mono capitalize bg-secondary/60 text-muted-foreground border border-border/50" data-testid={`badge-intel-mood-${m}`}>{m}</span>
+          ))}
+        </div>
+      )}
+
+      {intel.themes.length > 0 && (
+        <div data-testid="section-intel-themes">
+          <h4 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-3">Core Themes</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {intel.themes.map((t, i) => (
+              <div key={i} className="bg-card border border-border/50 rounded-lg p-4 space-y-2" data-testid={`card-intel-theme-${i}`}>
+                <p className="font-semibold text-sm capitalize text-foreground">{t.theme}</p>
+                {t.quotes.length > 0 && (
+                  <ul className="space-y-1.5">
+                    {t.quotes.slice(0, 2).map((q, j) => (
+                      <li key={j} className="flex gap-2 text-xs text-muted-foreground leading-relaxed" data-testid={`quote-intel-${i}-${j}`}>
+                        <Quote className="w-3 h-3 shrink-0 mt-0.5 text-primary/50" />
+                        <span className="italic">"{q}"</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {intel.religions.length > 0 && (
+        <p className="text-xs font-mono text-muted-foreground/60" data-testid="text-intel-religions">
+          Religious references: {intel.religions.join(", ")}
+        </p>
+      )}
+    </div>
+  );
+}
 
 function DeepDiveSection({ trackId, trackTitle, trackArtist }: { trackId: string, trackTitle: string, trackArtist: string }) {
   const { mutate: generateDeepDive, isPending, data: deepDive } = useCreateDeepDive();
@@ -682,6 +761,7 @@ export default function TrackDeepDive() {
           </TabsList>
 
           <TabsContent value="deepdive" className="mt-0">
+            <LyricsIntelSection trackId={track.id} />
             <DeepDiveSection trackId={track.id} trackTitle={track.title} trackArtist={track.artist} />
           </TabsContent>
 

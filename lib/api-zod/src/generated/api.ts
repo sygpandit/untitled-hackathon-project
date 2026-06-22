@@ -187,6 +187,27 @@ export const GetAudioAnalysisResponse = zod.object({
 
 
 /**
+ * @summary Musixmatch lyric intelligence — themes, meaning, moods, rating
+ */
+export const GetLyricsIntelParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetLyricsIntelResponse = zod.object({
+  "trackId": zod.string(),
+  "meaning": zod.string().nullish(),
+  "themes": zod.array(zod.object({
+  "theme": zod.string(),
+  "quotes": zod.array(zod.string())
+})),
+  "moods": zod.array(zod.string()),
+  "rating": zod.string().nullish(),
+  "ratingDescriptor": zod.string().nullish(),
+  "religions": zod.array(zod.string())
+})
+
+
+/**
  * @summary Vibe check — Cyanite + Gemini similar track recommendations
  */
 export const GetVibeCheckParams = zod.object({

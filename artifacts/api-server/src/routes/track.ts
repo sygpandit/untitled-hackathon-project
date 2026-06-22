@@ -12,10 +12,12 @@ import {
   GetAudioAnalysisResponse,
   GetVibeCheckParams,
   GetVibeCheckResponse,
+  GetLyricsIntelParams,
+  GetLyricsIntelResponse,
 } from "@workspace/api-zod";
 import { cached } from "../lib/cache";
 import { lookupTrack, searchTracks, type NormalizedTrackDetail } from "../lib/itunes";
-import { getLyrics, getCredits, getRichsync } from "../lib/musixmatch";
+import { getLyrics, getCredits, getRichsync, getLyricsAnalysis } from "../lib/musixmatch";
 import { getStreamingStats } from "../lib/songstats";
 import { getAudioAnalysis } from "../lib/cyanite";
 import { getVibeCheckRecommendations } from "../lib/gemini";
@@ -155,6 +157,34 @@ router.get("/track/:id/audio-analysis", async (req, res): Promise<void> => {
       moods: analysis?.moods ?? [],
       genres: analysis?.genres ?? [],
       instruments: analysis?.instruments ?? [],
+    }),
+  );
+});
+
+router.get("/track/:id/lyrics-intel", async (req, res): Promise<void> => {
+  const params = GetLyricsIntelParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(400).json({ error: params.error.message });
+    return;
+  }
+  const id = params.data.id;
+  const track = await resolveTrack(id);
+  if (!track) {
+    res.status(404).json({ error: "Track not found" });
+    return;
+  }
+  const intel = await cached(`lyricsintel:v1:${id}`, 86400, () =>
+    getLyricsAnalysis(track.title, track.artist),
+  );
+  res.json(
+    GetLyricsIntelResponse.parse({
+      trackId: id,
+      meaning: intel?.meaning ?? null,
+      themes: intel?.themes ?? [],
+      moods: intel?.moods ?? [],
+      rating: intel?.rating ?? null,
+      ratingDescriptor: intel?.ratingDescriptor ?? null,
+      religions: intel?.religions ?? [],
     }),
   );
 });
