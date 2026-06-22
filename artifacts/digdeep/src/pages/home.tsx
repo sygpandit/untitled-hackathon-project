@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, Disc3, Clock, TrendingUp, Music2, Heart } from "lucide-react";
+import { Search, Disc3, Clock, TrendingUp, Music2, Heart, Moon, Sun } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,14 +9,15 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { PreferencesSelector } from "@/components/preferences-selector";
 import { usePreferences } from "@/hooks/use-preferences";
+import { useDarkMode } from "@/hooks/use-dark-mode";
 
 export default function Home() {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [, setLocation] = useLocation();
   const { region } = usePreferences();
+  const { isDark, toggle: toggleDark } = useDarkMode();
 
-  // Debounce search
   React.useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedQuery(query);
@@ -57,21 +58,30 @@ export default function Home() {
             <div className="bg-primary text-primary-foreground p-1.5 rounded-sm group-hover:rotate-12 transition-transform duration-300">
               <Disc3 className="w-5 h-5" />
             </div>
-            <span className="font-serif font-bold text-xl tracking-tight text-foreground">DigDeep</span>
+            <span className="font-bold text-xl tracking-tight text-foreground">DigDeep</span>
           </Link>
           <div className="flex-1 max-w-md ml-8 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              data-testid="input-search"
+              data-testid="input-search-header"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search artists, tracks, or cultural moments..."
-              className="pl-9 bg-muted/50 border-transparent focus-visible:bg-background font-mono text-sm"
+              placeholder="Search artists, tracks..."
+              className="pl-9 bg-muted/50 border-transparent focus-visible:bg-background text-sm"
             />
           </div>
           <div className="ml-4 flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleDark}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              data-testid="button-dark-toggle"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </Button>
             <Link href="/my-digs" data-testid="link-my-digs">
-              <Button variant="ghost" size="sm" className="gap-2 font-mono text-sm">
+              <Button variant="ghost" size="sm" className="gap-2 text-sm">
                 <Heart className="w-4 h-4" /> <span className="hidden sm:inline">My Digs</span>
               </Button>
             </Link>
@@ -82,10 +92,34 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 pt-12 space-y-16">
+      <main className="container mx-auto px-4 space-y-16">
+        {/* Hero search */}
+        {debouncedQuery.length === 0 && (
+          <section className="py-20 md:py-28 text-center space-y-8 animate-in fade-in duration-500">
+            <div className="space-y-3">
+              <h1 className="text-5xl md:text-7xl font-black tracking-tight text-foreground">
+                Dig Deeper.
+              </h1>
+              <p className="text-muted-foreground text-lg md:text-xl max-w-xl mx-auto leading-relaxed">
+                Music intelligence &amp; pop-culture history at your fingertips.
+              </p>
+            </div>
+            <div className="relative max-w-2xl mx-auto">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" />
+              <Input
+                data-testid="input-search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search artists, tracks, or cultural moments..."
+                className="pl-12 pr-4 h-14 text-lg bg-card border-border shadow-md focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
+              />
+            </div>
+          </section>
+        )}
+
         {debouncedQuery.length > 0 ? (
-          <section className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <h2 className="text-3xl font-serif text-foreground">Search Results</h2>
+          <section className="pt-8 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <h2 className="text-3xl font-bold text-foreground">Search Results</h2>
             {isSearchLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {Array.from({ length: 6 }).map((_, i) => (
@@ -123,7 +157,7 @@ export default function Home() {
             <section className="space-y-8">
               <div className="flex items-center gap-3">
                 <TrendingUp className="w-6 h-6 text-primary" />
-                <h2 className="text-4xl font-serif tracking-tight text-foreground">Trending Digs</h2>
+                <h2 className="text-4xl font-bold tracking-tight text-foreground">Trending Digs</h2>
               </div>
               
               {isChartsLoading ? (
@@ -165,7 +199,7 @@ export default function Home() {
             <section className="space-y-8">
               <div className="flex items-center gap-3">
                 <Clock className="w-6 h-6 text-primary" />
-                <h2 className="text-4xl font-serif tracking-tight text-foreground">On This Day</h2>
+                <h2 className="text-4xl font-bold tracking-tight text-foreground">On This Day</h2>
               </div>
 
               {isHistoryLoading ? (
@@ -179,7 +213,7 @@ export default function Home() {
                     <Card key={i} className="bg-secondary/30 border-none shadow-none hover:bg-secondary/50 transition-colors" data-testid={`card-history-${i}`}>
                       <CardHeader className="pb-3">
                         <div className="font-mono text-primary font-bold text-xl mb-2" data-testid={`text-history-year-${i}`}>{event.year}</div>
-                        <CardTitle className="font-serif text-xl leading-snug text-foreground" data-testid={`text-history-title-${i}`}>{event.title}</CardTitle>
+                        <CardTitle className="text-xl font-bold leading-snug text-foreground" data-testid={`text-history-title-${i}`}>{event.title}</CardTitle>
                         {event.artist && <CardDescription className="font-mono text-xs uppercase tracking-wider" data-testid={`text-history-artist-${i}`}>{event.artist}</CardDescription>}
                       </CardHeader>
                       {event.description && (

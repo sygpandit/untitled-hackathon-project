@@ -524,6 +524,8 @@ components:
           type: ["string", "null"]
         instrumental:
           type: ["boolean", "null"]
+        spotifyUrl:
+          type: ["string", "null"]
         richsync:
           type: array
           items:

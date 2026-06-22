@@ -23,9 +23,24 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { PreferencesSelector } from "@/components/preferences-selector";
 import { FavoriteButton } from "@/components/favorite-button";
 import { usePreferences } from "@/hooks/use-preferences";
-import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3, Heart, Zap, Music2, Quote, Brain, Star, Book, Route } from "lucide-react";
+import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3, Heart, Zap, Music2, Quote, Brain, Star, Book, Route, Moon, Sun, ExternalLink } from "lucide-react";
+import { useDarkMode } from "@/hooks/use-dark-mode";
 import { SiSpotify, SiTiktok, SiYoutube, SiShazam, SiApple } from "react-icons/si";
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
+
+function DarkToggle() {
+  const { isDark, toggle } = useDarkMode();
+  return (
+    <button
+      onClick={toggle}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className="inline-flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+      data-testid="button-dark-toggle"
+    >
+      {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+    </button>
+  );
+}
 
 function LyricsIntelSection({ trackId }: { trackId: string }) {
   const { data: intel, isLoading } = useGetLyricsIntel(trackId, {
@@ -361,7 +376,20 @@ function LyricsSection({ trackId, trackTitle, trackArtist }: { trackId: string, 
     <div className="max-w-3xl mx-auto" data-testid="section-lyrics">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h3 className="font-serif text-2xl text-foreground">Lyrics</h3>
+          <div className="flex items-center gap-3">
+            <h3 className="font-bold text-2xl text-foreground">Lyrics</h3>
+            {lyrics.spotifyUrl && (
+              <a
+                href={lyrics.spotifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1DB954]/10 text-[#1DB954] text-xs font-semibold border border-[#1DB954]/20 hover:bg-[#1DB954]/20 transition-colors"
+                data-testid="link-spotify"
+              >
+                <SiSpotify className="w-3 h-3" /> Open in Spotify
+              </a>
+            )}
+          </div>
           <p className="text-sm text-muted-foreground mt-1 flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5 text-primary" />
             {hasRichsync ? "Time-synced — tap any line to decode it" : "Tap any line to decode its meaning"}
@@ -450,7 +478,7 @@ function LyricsSection({ trackId, trackTitle, trackArtist }: { trackId: string, 
                       <Clock3 className="w-2.5 h-2.5" />{formatTimestamp(line.startMs)}
                     </span>
                   )}
-                  <span className="font-sans leading-relaxed text-sm md:text-base text-foreground/80 group-hover:text-foreground transition-colors">
+                  <span className="font-bold leading-relaxed text-xl md:text-2xl text-foreground/85 group-hover:text-foreground transition-colors tracking-tight">
                     {trimmed}
                   </span>
                   <Sparkles className="w-3.5 h-3.5 text-primary opacity-0 group-hover:opacity-100 transition-opacity ml-auto shrink-0 self-center" />
@@ -608,11 +636,11 @@ function AudioAnalysisSection({ trackId }: { trackId: string }) {
         <div className="grid grid-cols-2 gap-4">
           <div className="p-4 bg-secondary/30 rounded-lg border border-border/50">
             <p className="text-xs text-muted-foreground font-mono uppercase tracking-wider mb-1">BPM / Tempo</p>
-            <p className="text-3xl font-serif text-foreground" data-testid="text-bpm">{Math.round(analysis.bpm || 0)}</p>
+            <p className="text-3xl font-bold text-foreground" data-testid="text-bpm">{Math.round(analysis.bpm || 0)}</p>
           </div>
           <div className="p-4 bg-secondary/30 rounded-lg border border-border/50">
             <p className="text-xs text-muted-foreground font-mono uppercase tracking-wider mb-1">Key</p>
-            <p className="text-3xl font-serif text-foreground" data-testid="text-key">{analysis.key || '?'}{analysis.mode === 'minor' ? 'm' : ''}</p>
+            <p className="text-3xl font-bold text-foreground" data-testid="text-key">{analysis.key || '?'}{analysis.mode === 'minor' ? 'm' : ''}</p>
           </div>
         </div>
 
@@ -737,9 +765,12 @@ export default function TrackDeepDive() {
             <Link href="/" className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors" data-testid="link-back-search">
               <ArrowLeft className="w-4 h-4" /> Back to Crates
             </Link>
-            <Link href="/my-digs" className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors" data-testid="link-my-digs">
-              <Heart className="w-4 h-4" /> My Digs
-            </Link>
+            <div className="flex items-center gap-3">
+              <DarkToggle />
+              <Link href="/my-digs" className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors" data-testid="link-my-digs">
+                <Heart className="w-4 h-4" /> My Digs
+              </Link>
+            </div>
           </div>
           
           <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
@@ -753,8 +784,8 @@ export default function TrackDeepDive() {
             
             <div className="flex-1 space-y-6 text-center md:text-left">
               <div className="space-y-2">
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight leading-none text-foreground balance-text" data-testid="text-track-title">{track.title}</h1>
-                <p className="text-2xl md:text-3xl text-muted-foreground font-serif italic" data-testid="text-track-artist">{track.artist}</p>
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight leading-none text-foreground balance-text" data-testid="text-track-title">{track.title}</h1>
+                <p className="text-2xl md:text-3xl text-muted-foreground font-semibold" data-testid="text-track-artist">{track.artist}</p>
               </div>
 
               <div className="flex justify-center md:justify-start">

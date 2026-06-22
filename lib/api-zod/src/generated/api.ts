@@ -113,6 +113,7 @@ export const GetLyricsResponse = zod.object({
   "copyright": zod.string().nullish(),
   "provider": zod.string().nullish(),
   "instrumental": zod.boolean().nullish(),
+  "spotifyUrl": zod.string().nullish(),
   "richsync": zod.array(zod.object({
   "text": zod.string(),
   "startMs": zod.number(),

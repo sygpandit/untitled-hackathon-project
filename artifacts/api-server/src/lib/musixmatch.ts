@@ -67,6 +67,7 @@ interface MxmTrackBody {
         album_name?: string;
         artist_name?: string;
         track_share_url?: string;
+        track_spotify_id?: string;
       };
     };
   };
@@ -95,17 +96,49 @@ export interface RichsyncLine {
   endMs: number | null;
 }
 
+interface TrackInfo {
+  commontrackId: number | null;
+  spotifyId: string | null;
+}
+
+async function getTrackInfo(
+  title: string,
+  artist: string,
+  apikey: string,
+): Promise<TrackInfo> {
+  const url =
+    `${BASE}/matcher.track.get?q_track=${encodeURIComponent(title)}` +
+    `&q_artist=${encodeURIComponent(artist)}&apikey=${apikey}`;
+  const data = await fetchJson<MxmTrackBody>(url);
+  if (data.message.header.status_code !== 200) return { commontrackId: null, spotifyId: null };
+  const track = data.message.body.track;
+  return {
+    commontrackId: track?.commontrack_id ?? null,
+    spotifyId: track?.track_spotify_id ?? null,
+  };
+}
+
 async function getCommonTrackId(
   title: string,
   artist: string,
   apikey: string,
 ): Promise<number | null> {
-  const url =
-    `${BASE}/matcher.track.get?q_track=${encodeURIComponent(title)}` +
-    `&q_artist=${encodeURIComponent(artist)}&apikey=${apikey}`;
-  const data = await fetchJson<MxmTrackBody>(url);
-  if (data.message.header.status_code !== 200) return null;
-  return data.message.body.track?.commontrack_id ?? null;
+  const info = await getTrackInfo(title, artist, apikey);
+  return info.commontrackId;
+}
+
+export async function getSpotifyTrackId(
+  title: string,
+  artist: string,
+): Promise<string | null> {
+  const apikey = key();
+  if (!apikey) return null;
+  try {
+    const info = await getTrackInfo(title, artist, apikey);
+    return info.spotifyId;
+  } catch {
+    return null;
+  }
 }
 
 export async function getRichsync(

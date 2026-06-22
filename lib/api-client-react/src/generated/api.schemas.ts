@@ -78,6 +78,8 @@ export interface Lyrics {
   provider?: string | null;
   /** @nullable */
   instrumental?: boolean | null;
+  /** @nullable */
+  spotifyUrl?: string | null;
   richsync?: LyricLine[];
 }
 

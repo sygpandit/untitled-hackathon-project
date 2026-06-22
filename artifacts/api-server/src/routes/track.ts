@@ -17,7 +17,7 @@ import {
 } from "@workspace/api-zod";
 import { cached } from "../lib/cache";
 import { lookupTrack, searchTracks, type NormalizedTrackDetail } from "../lib/itunes";
-import { getLyrics, getRichsync, getLyricsAnalysis, getCredits as getMusixmatchCredits } from "../lib/musixmatch";
+import { getLyrics, getRichsync, getLyricsAnalysis, getCredits as getMusixmatchCredits, getSpotifyTrackId } from "../lib/musixmatch";
 import { getStreamingStats, getCredits as getSongstatsCredits } from "../lib/songstats";
 import { getAudioAnalysis } from "../lib/cyanite";
 import { getVibeCheckRecommendations } from "../lib/gemini";
@@ -54,10 +54,13 @@ router.get("/track/:id/lyrics", async (req, res): Promise<void> => {
     res.status(404).json({ error: "Track not found" });
     return;
   }
-  const [lyrics, richsync] = await Promise.all([
+  const [lyrics, richsync, spotifyId] = await Promise.all([
     cached(`lyrics:${id}`, 86400, () => getLyrics(track.title, track.artist)),
     cached(`richsync:${id}`, 86400, () =>
       getRichsync(track.title, track.artist),
+    ),
+    cached(`spotify-id:${id}`, 86400, () =>
+      getSpotifyTrackId(track.title, track.artist),
     ),
   ]);
   res.json(
@@ -68,6 +71,7 @@ router.get("/track/:id/lyrics", async (req, res): Promise<void> => {
       copyright: lyrics?.copyright ?? null,
       provider: lyrics?.provider ?? null,
       instrumental: lyrics?.instrumental ?? null,
+      spotifyUrl: spotifyId ? `https://open.spotify.com/track/${spotifyId}` : null,
       richsync: richsync ?? [],
     }),
   );
