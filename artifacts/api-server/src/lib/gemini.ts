@@ -171,6 +171,30 @@ export async function generateDeepDive(req: DeepDiveRequest): Promise<unknown> {
   return generateJson(prompt, deepDiveSchema);
 }
 
+const narrativeSchema = {
+  type: Type.OBJECT,
+  properties: {
+    narrativeArc: {
+      type: Type.STRING,
+      description: "The overall story arc or progression of the song (e.g., setup, conflict, resolution).",
+    },
+    emotionalJourney: {
+      type: Type.STRING,
+      description: "How the emotion evolves from the start to the end of the song.",
+    },
+    plotPoints: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+      description: "Key narrative or dramatic moments in the song.",
+    },
+    characterPerspective: {
+      type: Type.STRING,
+      description: "Whose point of view the song is sung from, and how that shapes the story.",
+    },
+  },
+  required: ["narrativeArc", "emotionalJourney", "plotPoints", "characterPerspective"],
+};
+
 const lyricsAnalysisSchema = {
   type: Type.OBJECT,
   properties: {
@@ -190,8 +214,9 @@ const lyricsAnalysisSchema = {
         required: ["device", "example"],
       },
     },
+    narrative: narrativeSchema,
   },
-  required: ["summary", "interpretation", "mood", "themes", "literaryDevices"],
+  required: ["summary", "interpretation", "mood", "themes", "literaryDevices", "narrative"],
 };
 
 export interface LyricsAnalysisRequest {
@@ -225,7 +250,8 @@ export async function analyzeLyrics(
       `- interpretation: the deeper meaning and why the singer says this, but keep it simple.\n` +
       `- mood: the feeling of this line in a few simple words.\n` +
       `- themes: 2-4 themes this line touches on, described simply.\n` +
-      `- literaryDevices: any simple word tricks (like comparing things, painting a picture, etc.), each with a quick explanation. Use an empty array if none.` +
+      `- literaryDevices: any simple word tricks (like comparing things, painting a picture, etc.), each with a quick explanation. Use an empty array if none.\n` +
+      `- narrative: even though this is a single line, describe its role in the song's story arc, its emotional context, and the character perspective. narrativeArc: what part of the story this line represents. emotionalJourney: how this line contributes to the emotional arc. plotPoints: 2-3 key plot points this line relates to. characterPerspective: whose viewpoint this line is from.` +
       langInstr;
     return generateJson(prompt, lyricsAnalysisSchema, SIMPLE_EXPLAINER_PERSONA);
   }
@@ -241,7 +267,8 @@ export async function analyzeLyrics(
     `- interpretation: the deeper meaning, but keep it simple and easy to follow.\n` +
     `- mood: the feeling of the song in a few simple words.\n` +
     `- themes: 3-6 central themes, described simply.\n` +
-    `- literaryDevices: any simple word tricks (like comparing things, painting a picture, etc.), each with a quick explanation.` +
+    `- literaryDevices: any simple word tricks (like comparing things, painting a picture, etc.), each with a quick explanation.\n` +
+    `- narrative: the storytelling aspect of the song. narrativeArc: the overall story arc or progression (e.g., setup, conflict, resolution). emotionalJourney: how the emotion evolves from start to finish. plotPoints: 4-6 key narrative or dramatic moments. characterPerspective: whose point of view the song is sung from, and how that shapes the story.` +
     langInstr;
 
   return generateJson(prompt, lyricsAnalysisSchema, SIMPLE_EXPLAINER_PERSONA);
@@ -284,6 +311,7 @@ export async function* streamLyricInterpretation(
   const prompt = line
     ? `Explain this line from "${req.title}" by ${req.artist} in very simple, everyday English:\n\n"${line}"\n\n${context}\n\n` +
       `Tell the user what the line means in plain words, like a friend explaining a song over coffee. ` +
+      `Include narrative context: what part of the story this line represents, whose perspective it is, and what is happening. ` +
       `Use short sentences. Avoid fancy words. If you use a slightly harder word, explain it simply. ` +
       `Focus on what the singer is feeling and why they say this line. ` +
       `Write 1-2 short paragraphs only. No headings, bullet points, lists, or JSON.` +
@@ -291,6 +319,7 @@ export async function* streamLyricInterpretation(
     : `Explain the lyrics of "${req.title}" by ${req.artist} in very simple, everyday English.\n\n` +
       `${context}\n\n` +
       `Tell the user what the song is about and how it makes you feel, like a friend explaining a song over coffee. ` +
+      `Describe the narrative story: the emotional journey, the plot, and the character perspective. ` +
       `Use short sentences. Avoid fancy words. Keep it to 2-3 short paragraphs. ` +
       `No headings, bullet points, lists, or JSON.` +
       langInstr;

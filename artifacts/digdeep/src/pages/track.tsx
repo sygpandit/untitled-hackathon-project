@@ -23,7 +23,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { PreferencesSelector } from "@/components/preferences-selector";
 import { FavoriteButton } from "@/components/favorite-button";
 import { usePreferences } from "@/hooks/use-preferences";
-import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3, Heart, Zap, Music2, Quote, Brain, Star } from "lucide-react";
+import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3, Heart, Zap, Music2, Quote, Brain, Star, Book, Route } from "lucide-react";
 import { SiSpotify, SiTiktok, SiYoutube, SiShazam, SiApple } from "react-icons/si";
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
 
@@ -289,6 +289,9 @@ function LineAnalysisDrawer({
           <SheetTitle className="font-serif text-2xl flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-primary" /> Line Analysis
           </SheetTitle>
+          <SheetDescription className="text-xs font-mono uppercase tracking-wider text-muted-foreground mt-1" data-testid="text-line-subtitle">
+            Meaning, mood, and narrative context
+          </SheetDescription>
           <SheetDescription className="font-serif italic text-base text-foreground/80 border-l-2 border-primary pl-3 mt-2" data-testid="text-active-line">
             "{activeLine}"
           </SheetDescription>
@@ -378,14 +381,52 @@ function LyricsSection({ trackId, trackTitle, trackArtist }: { trackId: string, 
       </div>
 
       {wholeAnalysis && (
-        <div className="mb-8 p-5 bg-primary/5 rounded-lg border-l-2 border-primary animate-in fade-in duration-500" data-testid="section-whole-analysis">
-          <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Song Summary</h4>
-          <p className="text-sm leading-relaxed text-foreground/90 mb-4" data-testid="text-whole-summary">{wholeAnalysis.summary}</p>
-          {wholeAnalysis.themes && wholeAnalysis.themes.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {wholeAnalysis.themes.map((theme, i) => (
-                <span key={i} className="px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono rounded-full" data-testid={`badge-whole-theme-${i}`}>{theme}</span>
-              ))}
+        <div className="mb-8 space-y-6 animate-in fade-in duration-500" data-testid="section-whole-analysis">
+          <div className="p-5 bg-primary/5 rounded-lg border-l-2 border-primary">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Song Summary</h4>
+            <p className="text-sm leading-relaxed text-foreground/90 mb-4" data-testid="text-whole-summary">{wholeAnalysis.summary}</p>
+            {wholeAnalysis.themes && wholeAnalysis.themes.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {wholeAnalysis.themes.map((theme, i) => (
+                  <span key={i} className="px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono rounded-full" data-testid={`badge-whole-theme-${i}`}>{theme}</span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {wholeAnalysis.narrative && (
+            <div className="bg-card border border-border/50 rounded-lg p-5 space-y-4" data-testid="section-whole-narrative">
+              <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground uppercase tracking-wider">
+                <Route className="w-3.5 h-3.5" />
+                <span>Narrative</span>
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <h5 className="text-xs font-mono uppercase text-muted-foreground mb-1">Story Arc</h5>
+                  <p className="text-sm leading-relaxed text-foreground/90" data-testid="text-narrative-arc">{wholeAnalysis.narrative.narrativeArc}</p>
+                </div>
+                <div>
+                  <h5 className="text-xs font-mono uppercase text-muted-foreground mb-1">Emotional Journey</h5>
+                  <p className="text-sm leading-relaxed text-foreground/90" data-testid="text-narrative-journey">{wholeAnalysis.narrative.emotionalJourney}</p>
+                </div>
+                {wholeAnalysis.narrative.plotPoints && wholeAnalysis.narrative.plotPoints.length > 0 && (
+                  <div>
+                    <h5 className="text-xs font-mono uppercase text-muted-foreground mb-1">Plot Points</h5>
+                    <ul className="space-y-1">
+                      {wholeAnalysis.narrative.plotPoints.map((pt, i) => (
+                        <li key={i} className="text-sm text-foreground/90 flex items-start gap-2" data-testid={`text-narrative-plot-${i}`}>
+                          <span className="text-primary/60 mt-1">&#9679;</span>
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div>
+                  <h5 className="text-xs font-mono uppercase text-muted-foreground mb-1">Character Perspective</h5>
+                  <p className="text-sm leading-relaxed text-foreground/90" data-testid="text-narrative-perspective">{wholeAnalysis.narrative.characterPerspective}</p>
+                </div>
+              </div>
             </div>
           )}
         </div>

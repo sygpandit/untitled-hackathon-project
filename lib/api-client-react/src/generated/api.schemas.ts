@@ -232,12 +232,20 @@ export interface LiteraryDevice {
   explanation?: string | null;
 }
 
+export interface Narrative {
+  narrativeArc: string;
+  emotionalJourney: string;
+  plotPoints: string[];
+  characterPerspective: string;
+}
+
 export interface LyricsAnalysis {
   summary: string;
   interpretation?: string;
   mood?: string;
   themes?: string[];
   literaryDevices?: LiteraryDevice[];
+  narrative?: Narrative;
 }
 
 export interface StemsInput {

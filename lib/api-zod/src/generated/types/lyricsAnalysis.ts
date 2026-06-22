@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { LiteraryDevice } from './literaryDevice';
+import type { Narrative } from './narrative';
 
 export interface LyricsAnalysis {
   summary: string;
@@ -13,4 +14,5 @@ export interface LyricsAnalysis {
   mood?: string;
   themes?: string[];
   literaryDevices?: LiteraryDevice[];
+  narrative?: Narrative;
 }

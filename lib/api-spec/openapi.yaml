@@ -815,6 +815,8 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/LiteraryDevice"
+        narrative:
+          $ref: "#/components/schemas/Narrative"
 
     LiteraryDevice:
       type: object
@@ -826,6 +828,21 @@ components:
           type: string
         explanation:
           type: ["string", "null"]
+
+    Narrative:
+      type: object
+      required: [narrativeArc, emotionalJourney, plotPoints, characterPerspective]
+      properties:
+        narrativeArc:
+          type: string
+        emotionalJourney:
+          type: string
+        plotPoints:
+          type: array
+          items:
+            type: string
+        characterPerspective:
+          type: string
 
     StemsInput:
       type: object

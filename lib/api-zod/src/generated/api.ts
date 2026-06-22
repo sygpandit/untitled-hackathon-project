@@ -280,7 +280,13 @@ export const AnalyzeLyricsResponse = zod.object({
   "device": zod.string(),
   "example": zod.string(),
   "explanation": zod.string().nullish()
-})).optional()
+})).optional(),
+  "narrative": zod.object({
+  "narrativeArc": zod.string(),
+  "emotionalJourney": zod.string(),
+  "plotPoints": zod.array(zod.string()),
+  "characterPerspective": zod.string()
+}).optional()
 })
 
 

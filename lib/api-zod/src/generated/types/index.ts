@@ -27,6 +27,7 @@ export * from './lyricsAnalysis';
 export * from './lyricsAnalysisInput';
 export * from './lyricsIntel';
 export * from './lyricsTheme';
+export * from './narrative';
 export * from './platformStat';
 export * from './searchTracksParams';
 export * from './stemsInput';
