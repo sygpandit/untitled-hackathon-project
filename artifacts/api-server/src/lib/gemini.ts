@@ -2,6 +2,12 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 const MODEL = "gemini-2.5-flash";
 
+const GEMINI_KEYS = [
+  process.env.GEMINI_API_KEY,
+  process.env.GEMINI_API_KEY_2,
+  process.env.GEMINI_API_KEY_3,
+].filter((k): k is string => Boolean(k));
+
 const HISTORIAN_PERSONA =
   "You are DigDeep's resident Music Historian: a world-class musicologist, " +
   "cultural critic, and crate-digging record-store obsessive. You write with " +
@@ -17,16 +23,40 @@ const SIMPLE_EXPLAINER_PERSONA =
   "conversational, like a friend explaining a song over coffee. When you use " +
   "a slightly harder word, explain it simply. Keep it to 1-2 short paragraphs.";
 
+let currentKeyIndex = 0;
+
 export function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = GEMINI_KEYS[currentKeyIndex];
   if (!apiKey) {
-    throw new Error("GEMINI_API_KEY is not configured");
+    throw new Error("No Gemini API key is configured");
   }
   return new GoogleGenAI({ apiKey });
 }
 
 export function isGeminiConfigured(): boolean {
-  return Boolean(process.env.GEMINI_API_KEY);
+  return GEMINI_KEYS.length > 0;
+}
+
+function cycleToNextKey(): boolean {
+  if (currentKeyIndex + 1 < GEMINI_KEYS.length) {
+    currentKeyIndex += 1;
+    return true;
+  }
+  return false;
+}
+
+function isRateLimitError(err: unknown): boolean {
+  if (typeof err !== "object" || err === null) return false;
+  const e = err as Record<string, unknown>;
+  const status = e.status ?? e.statusCode;
+  if (status === 429 || status === 403) return true;
+  const msg = String(e.message ?? "").toLowerCase();
+  return (
+    msg.includes("quota") ||
+    msg.includes("rate limit") ||
+    msg.includes("too many requests") ||
+    msg.includes("resource exhausted")
+  );
 }
 
 async function generateJson<T>(
@@ -34,22 +64,34 @@ async function generateJson<T>(
   responseSchema: object,
   systemInstruction: string = HISTORIAN_PERSONA,
 ): Promise<T> {
-  const ai = getGeminiClient();
-  const response = await ai.models.generateContent({
-    model: MODEL,
-    contents: prompt,
-    config: {
-      systemInstruction,
-      responseMimeType: "application/json",
-      responseSchema,
-      temperature: 0.7,
-    },
-  });
-  const text = response.text;
-  if (!text) {
-    throw new Error("Gemini returned an empty response");
+  let lastError: unknown;
+  for (let attempt = 0; attempt < GEMINI_KEYS.length; attempt++) {
+    const ai = getGeminiClient();
+    try {
+      const response = await ai.models.generateContent({
+        model: MODEL,
+        contents: prompt,
+        config: {
+          systemInstruction,
+          responseMimeType: "application/json",
+          responseSchema,
+          temperature: 0.7,
+        },
+      });
+      const text = response.text;
+      if (!text) {
+        throw new Error("Gemini returned an empty response");
+      }
+      return JSON.parse(text) as T;
+    } catch (err) {
+      lastError = err;
+      if (isRateLimitError(err) && cycleToNextKey()) {
+        continue;
+      }
+      throw err;
+    }
   }
-  return JSON.parse(text) as T;
+  throw lastError ?? new Error("All Gemini API keys exhausted");
 }
 
 const creditPersonSchema = {
@@ -205,10 +247,34 @@ export async function analyzeLyrics(
   return generateJson(prompt, lyricsAnalysisSchema, SIMPLE_EXPLAINER_PERSONA);
 }
 
+async function createStream(
+  prompt: string,
+  systemInstruction: string,
+): Promise<ReturnType<GoogleGenAI["models"]["generateContentStream"]>> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < GEMINI_KEYS.length; attempt++) {
+    const ai = getGeminiClient();
+    try {
+      const stream = await ai.models.generateContentStream({
+        model: MODEL,
+        contents: prompt,
+        config: { systemInstruction, temperature: 0.7 },
+      });
+      return stream;
+    } catch (err) {
+      lastError = err;
+      if (isRateLimitError(err) && cycleToNextKey()) {
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError ?? new Error("All Gemini API keys exhausted");
+}
+
 export async function* streamLyricInterpretation(
   req: LyricsAnalysisRequest,
 ): AsyncGenerator<string> {
-  const ai = getGeminiClient();
   const langInstr = languageInstruction(req.language);
   const line = (req.line ?? "").trim();
   const context = req.lyrics
@@ -229,11 +295,7 @@ export async function* streamLyricInterpretation(
       `No headings, bullet points, lists, or JSON.` +
       langInstr;
 
-  const stream = await ai.models.generateContentStream({
-    model: MODEL,
-    contents: prompt,
-    config: { systemInstruction: SIMPLE_EXPLAINER_PERSONA, temperature: 0.7 },
-  });
+  const stream = await createStream(prompt, SIMPLE_EXPLAINER_PERSONA);
 
   for await (const chunk of stream) {
     const text = chunk.text;
