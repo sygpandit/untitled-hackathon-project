@@ -796,9 +796,7 @@ export default function TrackDeepDive() {
             <TabsTrigger value="credits" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-credits"><User2 className="w-4 h-4 mr-2" /> Credits</TabsTrigger>
             <TabsTrigger value="stats" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-stats"><Activity className="w-4 h-4 mr-2" /> Data</TabsTrigger>
             <TabsTrigger value="vibe" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-vibe"><Zap className="w-4 h-4 mr-2" /> Vibe Check</TabsTrigger>
-            {events && events.length > 0 && (
-              <TabsTrigger value="tour" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-tour"><Ticket className="w-4 h-4 mr-2" /> Tour</TabsTrigger>
-            )}
+            <TabsTrigger value="tour" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-tour"><Ticket className="w-4 h-4 mr-2" /> Tour</TabsTrigger>
           </TabsList>
 
           <TabsContent value="deepdive" className="mt-0">
@@ -912,32 +910,42 @@ export default function TrackDeepDive() {
             </section>
           </TabsContent>
 
-          {events && events.length > 0 && (
-            <TabsContent value="tour" className="mt-0">
-              <h2 className="text-2xl font-serif mb-6 text-foreground">Upcoming Shows</h2>
-              <div className="space-y-4">
-                {events.map((event) => (
-                  <div key={event.id} className="flex flex-col sm:flex-row items-center justify-between p-5 bg-card border border-border rounded-md hover:border-primary/50 transition-colors gap-4" data-testid={`card-event-${event.id}`}>
-                    <div className="flex-1 min-w-0 w-full">
-                      <div className="flex items-center gap-3 mb-1">
-                        <span className="text-primary font-mono text-sm font-bold bg-primary/10 px-2 py-0.5 rounded">{event.date}</span>
-                        <h4 className="font-semibold truncate text-foreground">{event.name}</h4>
+          <TabsContent value="tour" className="mt-0">
+            {isEventsLoading ? (
+              <Skeleton className="h-48" data-testid="skeleton-events" />
+            ) : events && events.length > 0 ? (
+              <>
+                <h2 className="text-2xl font-serif mb-6 text-foreground">Upcoming Shows</h2>
+                <div className="space-y-4">
+                  {events.map((event) => (
+                    <div key={event.id} className="flex flex-col sm:flex-row items-center justify-between p-5 bg-card border border-border rounded-md hover:border-primary/50 transition-colors gap-4" data-testid={`card-event-${event.id}`}>
+                      <div className="flex-1 min-w-0 w-full">
+                        <div className="flex items-center gap-3 mb-1">
+                          <span className="text-primary font-mono text-sm font-bold bg-primary/10 px-2 py-0.5 rounded">{event.date}</span>
+                          <h4 className="font-semibold truncate text-foreground">{event.name}</h4>
+                        </div>
+                        <div className="flex items-center gap-4 text-sm text-muted-foreground font-mono">
+                          {event.venue && <span className="flex items-center gap-1 truncate"><MapPin className="w-3 h-3 shrink-0" /> {event.venue}</span>}
+                          {event.city && <span className="truncate">{event.city}{event.country ? `, ${event.country}` : ''}</span>}
+                        </div>
                       </div>
-                      <div className="flex items-center gap-4 text-sm text-muted-foreground font-mono">
-                        {event.venue && <span className="flex items-center gap-1 truncate"><MapPin className="w-3 h-3 shrink-0" /> {event.venue}</span>}
-                        {event.city && <span className="truncate">{event.city}{event.country ? `, ${event.country}` : ''}</span>}
-                      </div>
+                      {event.ticketUrl && (
+                        <Button asChild size="sm" className="w-full sm:w-auto shrink-0">
+                          <a href={event.ticketUrl} target="_blank" rel="noopener noreferrer" className="gap-2" data-testid={`link-tickets-${event.id}`}><Ticket className="w-4 h-4" /> Tickets</a>
+                        </Button>
+                      )}
                     </div>
-                    {event.ticketUrl && (
-                      <Button asChild size="sm" className="w-full sm:w-auto shrink-0">
-                        <a href={event.ticketUrl} target="_blank" rel="noopener noreferrer" className="gap-2" data-testid={`link-tickets-${event.id}`}><Ticket className="w-4 h-4" /> Tickets</a>
-                      </Button>
-                    )}
-                  </div>
-                ))}
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="text-center py-16">
+                <Ticket className="w-10 h-10 text-muted-foreground/50 mx-auto mb-4" />
+                <p className="text-muted-foreground italic" data-testid="text-no-events">No upcoming shows found for this artist.</p>
+                <p className="text-xs text-muted-foreground/60 font-mono mt-2">Tour data is fetched from JamBase. If the artist is currently touring, this may be a data availability issue.</p>
               </div>
-            </TabsContent>
-          )}
+            )}
+          </TabsContent>
 
         </Tabs>
       </main>
