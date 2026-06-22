@@ -37,13 +37,20 @@ interface JamBaseResponse {
 
 export async function getEvents(artist: string): Promise<NormalizedEvent[]> {
   const apikey = key();
-  if (!apikey) return [];
+  if (!apikey) {
+    console.warn("[jambase] no API key configured");
+    return [];
+  }
   try {
     const url =
       `${BASE}/events?artistName=${encodeURIComponent(artist)}` +
       `&apikey=${apikey}`;
-    const data = await fetchJson<JamBaseResponse>(url);
-    const events = data.events ?? [];
+    const data = await fetchJson<Record<string, unknown>>(url);
+    if (data.errors && Array.isArray(data.errors)) {
+      console.warn("[jambase] API error:", JSON.stringify(data.errors[0]).slice(0, 200));
+      return [];
+    }
+    const events = (data.events ?? []) as JamBaseEvent[];
     return events.slice(0, 20).map((e, i) => ({
       id: e.identifier ?? String(i),
       name: e.name ?? "Live Event",
@@ -53,7 +60,8 @@ export async function getEvents(artist: string): Promise<NormalizedEvent[]> {
       date: e.startDate ?? null,
       ticketUrl: e.offers?.[0]?.url ?? e.url ?? null,
     }));
-  } catch {
+  } catch (err) {
+    console.warn("[jambase] fetch error:", (err as Error).message);
     return [];
   }
 }
