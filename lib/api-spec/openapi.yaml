@@ -218,6 +218,25 @@ paths:
               schema:
                 $ref: "#/components/schemas/AudioAnalysis"
 
+  /track/{id}/vibe-check:
+    get:
+      operationId: getVibeCheck
+      tags: [track]
+      summary: Vibe check — Cyanite + Gemini similar track recommendations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Vibe check recommendations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VibeCheck"
+
   /deep-dive:
     post:
       operationId: createDeepDive
@@ -600,6 +619,42 @@ components:
           type: array
           items:
             type: string
+
+    VibeCheckRecommendation:
+      type: object
+      required: [title, artist, reason]
+      properties:
+        title:
+          type: string
+        artist:
+          type: string
+        reason:
+          type: string
+        trackId:
+          type: ["string", "null"]
+        artworkUrl:
+          type: ["string", "null"]
+        previewUrl:
+          type: ["string", "null"]
+
+    VibeCheck:
+      type: object
+      required: [trackId, genres, moods, recommendations]
+      properties:
+        trackId:
+          type: string
+        genres:
+          type: array
+          items:
+            type: string
+        moods:
+          type: array
+          items:
+            type: string
+        recommendations:
+          type: array
+          items:
+            $ref: "#/components/schemas/VibeCheckRecommendation"
 
     HistoryEvent:
       type: object

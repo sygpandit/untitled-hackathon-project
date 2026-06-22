@@ -187,6 +187,28 @@ export const GetAudioAnalysisResponse = zod.object({
 
 
 /**
+ * @summary Vibe check — Cyanite + Gemini similar track recommendations
+ */
+export const GetVibeCheckParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetVibeCheckResponse = zod.object({
+  "trackId": zod.string(),
+  "genres": zod.array(zod.string()),
+  "moods": zod.array(zod.string()),
+  "recommendations": zod.array(zod.object({
+  "title": zod.string(),
+  "artist": zod.string(),
+  "reason": zod.string(),
+  "trackId": zod.string().nullish(),
+  "artworkUrl": zod.string().nullish(),
+  "previewUrl": zod.string().nullish()
+}))
+})
+
+
+/**
  * @summary Gemini deep-dive on a track
  */
 export const CreateDeepDiveBody = zod.object({

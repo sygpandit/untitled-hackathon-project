@@ -36,3 +36,5 @@ export * from './track';
 export * from './trackDetail';
 export * from './ttsInput';
 export * from './ttsResult';
+export * from './vibeCheck';
+export * from './vibeCheckRecommendation';

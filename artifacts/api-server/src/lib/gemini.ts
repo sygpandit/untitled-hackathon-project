@@ -267,3 +267,80 @@ export async function generateHistoryToday(
 
   return generateJson(prompt, historySchema);
 }
+
+const vibeCheckSchema = {
+  type: Type.OBJECT,
+  properties: {
+    recommendations: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          title: { type: Type.STRING },
+          artist: { type: Type.STRING },
+          reason: { type: Type.STRING },
+        },
+        required: ["title", "artist", "reason"],
+      },
+    },
+  },
+  required: ["recommendations"],
+};
+
+export interface VibeRecommendation {
+  title: string;
+  artist: string;
+  reason: string;
+}
+
+export async function getVibeCheckRecommendations(
+  title: string,
+  artist: string,
+  genres: string[],
+  moods: string[],
+  energy: number | null,
+  valence: number | null,
+  instruments: string[],
+): Promise<VibeRecommendation[]> {
+  const energyLabel =
+    energy === null
+      ? "unknown energy"
+      : energy > 0.7
+        ? "high-energy"
+        : energy > 0.4
+          ? "medium-energy"
+          : "mellow/low-energy";
+
+  const valenceLabel =
+    valence === null
+      ? "unknown mood"
+      : valence > 0.6
+        ? "uplifting/positive"
+        : valence > 0.35
+          ? "neutral/bittersweet"
+          : "dark/melancholic";
+
+  const genreLine = genres.length ? `Genres: ${genres.join(", ")}.` : "";
+  const moodLine = moods.length ? `Moods: ${moods.join(", ")}.` : "";
+  const instrLine = instruments.length
+    ? `Key instruments: ${instruments.join(", ")}.`
+    : "";
+
+  const prompt =
+    `You are a world-class music curator. A user is listening to "${title}" by ${artist}.\n\n` +
+    `Based on its sonic profile, recommend 6 real, well-known tracks that share a similar vibe:\n` +
+    `${genreLine} ${moodLine} Energy: ${energyLabel}. Mood: ${valenceLabel}. ${instrLine}\n\n` +
+    `Rules:\n` +
+    `- Only recommend real, verifiable songs that actually exist.\n` +
+    `- Mix familiar classics with slightly deeper cuts — avoid recommending only obvious hits.\n` +
+    `- Do NOT recommend "${title}" by ${artist} itself.\n` +
+    `- For each track, write a short (1 sentence) reason why the vibe matches — be specific about sound, not genre labels.\n` +
+    `- Prioritise sonic similarity over genre labels.`;
+
+  const result = await generateJson<{ recommendations: VibeRecommendation[] }>(
+    prompt,
+    vibeCheckSchema,
+    HISTORIAN_PERSONA,
+  );
+  return result.recommendations ?? [];
+}

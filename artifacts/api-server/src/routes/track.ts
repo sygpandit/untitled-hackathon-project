@@ -10,12 +10,15 @@ import {
   GetStreamingStatsResponse,
   GetAudioAnalysisParams,
   GetAudioAnalysisResponse,
+  GetVibeCheckParams,
+  GetVibeCheckResponse,
 } from "@workspace/api-zod";
 import { cached } from "../lib/cache";
-import { lookupTrack, type NormalizedTrackDetail } from "../lib/itunes";
+import { lookupTrack, searchTracks, type NormalizedTrackDetail } from "../lib/itunes";
 import { getLyrics, getCredits, getRichsync } from "../lib/musixmatch";
 import { getStreamingStats } from "../lib/songstats";
 import { getAudioAnalysis } from "../lib/cyanite";
+import { getVibeCheckRecommendations } from "../lib/gemini";
 
 const router: IRouter = Router();
 
@@ -152,6 +155,87 @@ router.get("/track/:id/audio-analysis", async (req, res): Promise<void> => {
       moods: analysis?.moods ?? [],
       genres: analysis?.genres ?? [],
       instruments: analysis?.instruments ?? [],
+    }),
+  );
+});
+
+router.get("/track/:id/vibe-check", async (req, res): Promise<void> => {
+  const params = GetVibeCheckParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(400).json({ error: params.error.message });
+    return;
+  }
+  const id = params.data.id;
+  const track = await resolveTrack(id);
+  if (!track) {
+    res.status(404).json({ error: "Track not found" });
+    return;
+  }
+
+  const analysis = await cached(`audio:${id}`, 86400, () =>
+    getAudioAnalysis(track.title, track.artist),
+  );
+
+  let recommendations: Array<{
+    title: string;
+    artist: string;
+    reason: string;
+    trackId: string | null;
+    artworkUrl: string | null;
+    previewUrl: string | null;
+  }> = [];
+
+  try {
+    const cached_recs = await cached(`vibe:v1:${id}`, 86400, async () => {
+      const raw = await getVibeCheckRecommendations(
+        track.title,
+        track.artist,
+        analysis?.genres ?? [],
+        analysis?.moods ?? [],
+        analysis?.energy ?? null,
+        analysis?.valence ?? null,
+        analysis?.instruments ?? [],
+      );
+
+      const enriched = await Promise.all(
+        raw.map(async (rec) => {
+          try {
+            const results = await searchTracks(`${rec.title} ${rec.artist}`, 1);
+            const hit = results[0] ?? null;
+            return {
+              title: rec.title,
+              artist: rec.artist,
+              reason: rec.reason,
+              trackId: hit?.id ?? null,
+              artworkUrl: hit?.artworkUrl ?? null,
+              previewUrl: hit?.previewUrl ?? null,
+            };
+          } catch {
+            return {
+              title: rec.title,
+              artist: rec.artist,
+              reason: rec.reason,
+              trackId: null,
+              artworkUrl: null,
+              previewUrl: null,
+            };
+          }
+        }),
+      );
+
+      return enriched;
+    });
+    recommendations = cached_recs ?? [];
+  } catch {
+    // Gemini quota or transient error — return empty recommendations gracefully
+  }
+
+  res.json(
+    GetVibeCheckResponse.parse({
+      trackId: id,
+      genres: analysis?.genres ?? [],
+      moods: analysis?.moods ?? [],
+      recommendations,
     }),
   );
 });

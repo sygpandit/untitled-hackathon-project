@@ -142,6 +142,25 @@ export interface AudioAnalysis {
   instruments?: string[];
 }
 
+export interface VibeCheckRecommendation {
+  title: string;
+  artist: string;
+  reason: string;
+  /** @nullable */
+  trackId?: string | null;
+  /** @nullable */
+  artworkUrl?: string | null;
+  /** @nullable */
+  previewUrl?: string | null;
+}
+
+export interface VibeCheck {
+  trackId: string;
+  genres: string[];
+  moods: string[];
+  recommendations: VibeCheckRecommendation[];
+}
+
 export interface HistoryEvent {
   year: number;
   title: string;

@@ -7,6 +7,7 @@ import {
   useGetStreamingStats, getGetStreamingStatsQueryKey,
   useGetLyrics, getGetLyricsQueryKey,
   useGetEvents, getGetEventsQueryKey,
+  useGetVibeCheck, getGetVibeCheckQueryKey,
   useCreateDeepDive,
   useAnalyzeLyrics,
   useSeparateStems,
@@ -21,7 +22,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { PreferencesSelector } from "@/components/preferences-selector";
 import { FavoriteButton } from "@/components/favorite-button";
 import { usePreferences } from "@/hooks/use-preferences";
-import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3, Heart } from "lucide-react";
+import { Disc3, ArrowLeft, Play, Pause, Activity, Calendar, MapPin, Ticket, BookOpen, Volume2, Mic2, Wand2, Loader2, ListMusic, User2, Sparkles, Clock3, Heart, Zap, Music2 } from "lucide-react";
 import { SiSpotify, SiTiktok, SiYoutube, SiShazam, SiApple } from "react-icons/si";
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
 
@@ -354,6 +355,117 @@ function LyricsSection({ trackId, trackTitle, trackArtist }: { trackId: string, 
   );
 }
 
+function VibeCheckSection({ trackId }: { trackId: string }) {
+  const [playingUrl, setPlayingUrl] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const { data: vibe, isLoading } = useGetVibeCheck(trackId, {
+    query: { enabled: !!trackId, queryKey: getGetVibeCheckQueryKey(trackId) }
+  });
+
+  const togglePlay = (url: string) => {
+    if (!audioRef.current) return;
+    if (playingUrl === url) {
+      audioRef.current.pause();
+      setPlayingUrl(null);
+    } else {
+      audioRef.current.src = url;
+      audioRef.current.play();
+      setPlayingUrl(url);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="space-y-6" data-testid="loading-vibe-check">
+        <div className="flex flex-wrap gap-2">
+          {[1,2,3].map(i => <Skeleton key={i} className="h-6 w-20 rounded-full" />)}
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {[1,2,3,4,5,6].map(i => <Skeleton key={i} className="h-52 rounded-lg" />)}
+        </div>
+      </div>
+    );
+  }
+
+  if (!vibe) return <p className="text-muted-foreground" data-testid="text-no-vibe">No vibe data available.</p>;
+
+  return (
+    <div className="space-y-8" data-testid="section-vibe-check">
+      <audio ref={audioRef} onEnded={() => setPlayingUrl(null)} />
+
+      {(vibe.genres.length > 0 || vibe.moods.length > 0) && (
+        <div className="space-y-3">
+          {vibe.genres.length > 0 && (
+            <div className="flex flex-wrap gap-2" data-testid="section-vibe-genres">
+              {vibe.genres.map(g => (
+                <span key={g} className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-primary/10 text-primary border border-primary/20" data-testid={`badge-vibe-genre-${g}`}>{g}</span>
+              ))}
+            </div>
+          )}
+          {vibe.moods.length > 0 && (
+            <div className="flex flex-wrap gap-2" data-testid="section-vibe-moods">
+              {vibe.moods.map(m => (
+                <span key={m} className="px-3 py-1 rounded-full text-xs font-mono bg-secondary/60 text-muted-foreground border border-border/50" data-testid={`badge-vibe-mood-${m}`}>{m}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {vibe.recommendations.length === 0 ? (
+        <p className="text-muted-foreground italic" data-testid="text-no-recommendations">No similar tracks found.</p>
+      ) : (
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4" data-testid="grid-vibe-recommendations">
+          {vibe.recommendations.map((rec, i) => (
+            <div
+              key={i}
+              className="group relative bg-card border border-border rounded-lg overflow-hidden hover:border-primary/40 transition-all hover:shadow-lg"
+              data-testid={`card-vibe-rec-${i}`}
+            >
+              <div className="aspect-square bg-secondary/20 relative overflow-hidden">
+                {rec.artworkUrl ? (
+                  <img src={rec.artworkUrl} alt={rec.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/30">
+                    <Music2 className="w-12 h-12" />
+                  </div>
+                )}
+                {rec.previewUrl && (
+                  <button
+                    onClick={() => togglePlay(rec.previewUrl!)}
+                    className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity"
+                    data-testid={`btn-play-vibe-${i}`}
+                  >
+                    {playingUrl === rec.previewUrl
+                      ? <Pause className="w-10 h-10 text-white drop-shadow-lg" />
+                      : <Play className="w-10 h-10 text-white drop-shadow-lg fill-white" />
+                    }
+                  </button>
+                )}
+              </div>
+              <div className="p-3 space-y-2">
+                {rec.trackId ? (
+                  <Link href={`/track/${rec.trackId}`} className="block hover:text-primary transition-colors">
+                    <p className="font-semibold text-sm leading-tight text-foreground line-clamp-1">{rec.title}</p>
+                    <p className="text-xs text-muted-foreground font-mono mt-0.5 line-clamp-1">{rec.artist}</p>
+                  </Link>
+                ) : (
+                  <>
+                    <p className="font-semibold text-sm leading-tight text-foreground line-clamp-1">{rec.title}</p>
+                    <p className="text-xs text-muted-foreground font-mono mt-0.5 line-clamp-1">{rec.artist}</p>
+                  </>
+                )}
+                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 border-t border-border/40 pt-2">{rec.reason}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function AudioAnalysisSection({ trackId }: { trackId: string }) {
   const { data: analysis, isLoading } = useGetAudioAnalysis(trackId, {
     query: { enabled: !!trackId, queryKey: getGetAudioAnalysisQueryKey(trackId) }
@@ -469,6 +581,10 @@ export default function TrackDeepDive() {
     { query: { enabled: !!track?.artist, queryKey: getGetEventsQueryKey({ artist: track?.artist || "" }) } }
   );
 
+  const { data: audioAnalysis } = useGetAudioAnalysis(id, {
+    query: { enabled: !!id, queryKey: getGetAudioAnalysisQueryKey(id) }
+  });
+
   if (isTrackLoading) {
     return (
       <div className="min-h-screen bg-background p-8 container mx-auto">
@@ -532,6 +648,14 @@ export default function TrackDeepDive() {
                 {track.durationMs && <span className="flex items-center gap-1.5" data-testid="text-track-duration"><ListMusic className="w-4 h-4" /> {Math.floor(track.durationMs / 60000)}:{(Math.floor((track.durationMs % 60000) / 1000)).toString().padStart(2, '0')}</span>}
               </div>
 
+              {audioAnalysis?.genres && audioAnalysis.genres.length > 0 && (
+                <div className="flex flex-wrap gap-2 justify-center md:justify-start" data-testid="section-header-genres">
+                  {audioAnalysis.genres.map(g => (
+                    <span key={g} className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-primary/10 text-primary border border-primary/20" data-testid={`badge-header-genre-${g}`}>{g}</span>
+                  ))}
+                </div>
+              )}
+
               {track.previewUrl && (
                 <div className="pt-6 max-w-md mx-auto md:mx-0">
                   <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3">Audio Preview</h4>
@@ -551,6 +675,7 @@ export default function TrackDeepDive() {
             <TabsTrigger value="lyrics" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-lyrics"><BookOpen className="w-4 h-4 mr-2" /> Lyrics</TabsTrigger>
             <TabsTrigger value="credits" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-credits"><User2 className="w-4 h-4 mr-2" /> Credits</TabsTrigger>
             <TabsTrigger value="stats" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-stats"><Activity className="w-4 h-4 mr-2" /> Data</TabsTrigger>
+            <TabsTrigger value="vibe" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-vibe"><Zap className="w-4 h-4 mr-2" /> Vibe Check</TabsTrigger>
             {events && events.length > 0 && (
               <TabsTrigger value="tour" className="flex-1 min-w-[120px] font-mono text-sm py-3" data-testid="tab-tour"><Ticket className="w-4 h-4 mr-2" /> Tour</TabsTrigger>
             )}
@@ -578,6 +703,19 @@ export default function TrackDeepDive() {
                 </div>
               ) : <p className="text-muted-foreground italic" data-testid="text-no-credits">No detailed personnel data found.</p>}
             </section>
+          </TabsContent>
+
+          <TabsContent value="vibe" className="mt-0">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 mb-6">
+                <Zap className="w-6 h-6 text-primary" />
+                <div>
+                  <h2 className="text-2xl font-serif text-foreground">Vibe Check</h2>
+                  <p className="text-sm text-muted-foreground font-mono mt-0.5">Tracks with a similar sonic fingerprint, curated by Cyanite + Gemini</p>
+                </div>
+              </div>
+              <VibeCheckSection trackId={track.id} />
+            </div>
           </TabsContent>
 
           <TabsContent value="stats" className="mt-0 space-y-16">

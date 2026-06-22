@@ -43,7 +43,8 @@ import type {
   Track,
   TrackDetail,
   TtsInput,
-  TtsResult
+  TtsResult,
+  VibeCheck
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -754,6 +755,83 @@ export function useGetAudioAnalysis<TData = Awaited<ReturnType<typeof getAudioAn
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetAudioAnalysisQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetVibeCheckUrl = (id: string,) => {
+
+
+
+
+  return `/api/track/${id}/vibe-check`
+}
+
+/**
+ * @summary Vibe check — Cyanite + Gemini similar track recommendations
+ */
+export const getVibeCheck = async (id: string, options?: RequestInit): Promise<VibeCheck> => {
+
+  return customFetch<VibeCheck>(getGetVibeCheckUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetVibeCheckQueryKey = (id: string,) => {
+    return [
+    `/api/track/${id}/vibe-check`
+    ] as const;
+    }
+
+
+export const getGetVibeCheckQueryOptions = <TData = Awaited<ReturnType<typeof getVibeCheck>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getVibeCheck>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetVibeCheckQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getVibeCheck>>> = ({ signal }) => getVibeCheck(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getVibeCheck>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetVibeCheckQueryResult = NonNullable<Awaited<ReturnType<typeof getVibeCheck>>>
+export type GetVibeCheckQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Vibe check — Cyanite + Gemini similar track recommendations
+ */
+
+export function useGetVibeCheck<TData = Awaited<ReturnType<typeof getVibeCheck>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getVibeCheck>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetVibeCheckQueryOptions(id,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
