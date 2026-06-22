@@ -38,11 +38,9 @@ export function isGeminiConfigured(): boolean {
 }
 
 function cycleToNextKey(): boolean {
-  if (currentKeyIndex + 1 < GEMINI_KEYS.length) {
-    currentKeyIndex += 1;
-    return true;
-  }
-  return false;
+  if (GEMINI_KEYS.length <= 1) return false;
+  currentKeyIndex = (currentKeyIndex + 1) % GEMINI_KEYS.length;
+  return true;
 }
 
 function isRateLimitError(err: unknown): boolean {

@@ -107,3 +107,58 @@ export async function getStreamingStats(
     return null;
   }
 }
+
+interface Collaborator {
+  name?: string;
+  role?: string;
+  type?: string;
+}
+
+interface CollaboratorData {
+  collaborators?: Collaborator[];
+  label?: { name?: string };
+  publisher?: { name?: string };
+}
+
+export interface NormalizedCredits {
+  people: { name: string; role: string }[];
+  labels: string[];
+  publishers: string[];
+}
+
+export async function getCredits(
+  title: string,
+  artist: string,
+): Promise<NormalizedCredits | null> {
+  const apikey = key();
+  if (!apikey) return null;
+  try {
+    const trackId = await findTrackId(title, artist, apikey);
+    if (!trackId) {
+      console.log("[songstats] no track found for:", title, artist);
+      return null;
+    }
+    const url = `${BASE}/collaborators/info?songstats_track_id=${encodeURIComponent(trackId)}`;
+    const data = await fetchJson<CollaboratorData>(url, {
+      headers: headers(apikey),
+    });
+    const collabs = data.collaborators ?? [];
+    const people: { name: string; role: string }[] = [];
+    for (const c of collabs) {
+      const name = c.name?.trim();
+      if (!name) continue;
+      const role = (c.role ?? c.type ?? "Contributor").trim();
+      people.push({ name, role });
+    }
+    const labels: string[] = [];
+    if (data.label?.name) labels.push(data.label.name);
+    const publishers: string[] = [];
+    if (data.publisher?.name) publishers.push(data.publisher.name);
+    if (people.length === 0 && labels.length === 0 && publishers.length === 0) {
+      return null;
+    }
+    return { people, labels, publishers };
+  } catch {
+    return null;
+  }
+}

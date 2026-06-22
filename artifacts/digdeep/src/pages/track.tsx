@@ -824,6 +824,28 @@ export default function TrackDeepDive() {
                 </div>
               ) : <p className="text-muted-foreground italic" data-testid="text-no-credits">No detailed personnel data found.</p>}
             </section>
+
+            {credits?.labels && credits.labels.length > 0 && (
+              <section data-testid="section-labels">
+                <h2 className="text-2xl font-serif mb-6 text-foreground">Label</h2>
+                <div className="flex flex-wrap gap-3">
+                  {credits.labels.map((label, i) => (
+                    <span key={i} className="px-4 py-2 bg-primary/10 text-primary text-sm font-mono rounded border border-primary/20" data-testid={`badge-label-${i}`}>{label}</span>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {credits?.publishers && credits.publishers.length > 0 && (
+              <section data-testid="section-publishers">
+                <h2 className="text-2xl font-serif mb-6 text-foreground">Publisher</h2>
+                <div className="flex flex-wrap gap-3">
+                  {credits.publishers.map((pub, i) => (
+                    <span key={i} className="px-4 py-2 bg-primary/10 text-primary text-sm font-mono rounded border border-primary/20" data-testid={`badge-publisher-${i}`}>{pub}</span>
+                  ))}
+                </div>
+              </section>
+            )}
           </TabsContent>
 
           <TabsContent value="vibe" className="mt-0">

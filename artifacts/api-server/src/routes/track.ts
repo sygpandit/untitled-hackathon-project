@@ -17,8 +17,8 @@ import {
 } from "@workspace/api-zod";
 import { cached } from "../lib/cache";
 import { lookupTrack, searchTracks, type NormalizedTrackDetail } from "../lib/itunes";
-import { getLyrics, getCredits, getRichsync, getLyricsAnalysis } from "../lib/musixmatch";
-import { getStreamingStats } from "../lib/songstats";
+import { getLyrics, getRichsync, getLyricsAnalysis, getCredits as getMusixmatchCredits } from "../lib/musixmatch";
+import { getStreamingStats, getCredits as getSongstatsCredits } from "../lib/songstats";
 import { getAudioAnalysis } from "../lib/cyanite";
 import { getVibeCheckRecommendations } from "../lib/gemini";
 
@@ -85,9 +85,18 @@ router.get("/track/:id/credits", async (req, res): Promise<void> => {
     res.status(404).json({ error: "Track not found" });
     return;
   }
-  const credits = await cached(`credits:${id}`, 86400, () =>
-    getCredits(track.title, track.artist),
-  );
+  const credits = await cached(`credits:v3:${id}`, 86400, async () => {
+    const songstatsCredits = await getSongstatsCredits(track.title, track.artist);
+    if (
+      songstatsCredits &&
+      (songstatsCredits.people.length > 0 ||
+        songstatsCredits.labels.length > 0 ||
+        songstatsCredits.publishers.length > 0)
+    ) {
+      return songstatsCredits;
+    }
+    return getMusixmatchCredits(track.title, track.artist);
+  });
   res.json(
     GetCreditsResponse.parse({
       trackId: id,
